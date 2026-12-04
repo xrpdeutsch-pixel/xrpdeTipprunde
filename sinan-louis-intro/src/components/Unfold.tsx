@@ -10,13 +10,27 @@ import {Cover} from './Cover';
  * first the bottom half flips down, then the side flaps swing open.
  * Rendered with real CSS 3D transforms (preserve-3d) in world units.
  */
-export const Unfold: React.FC<{u: number; px: number; compassSpin: number; compassRing: number; title: string}> = ({u, px, compassSpin, compassRing, title}) => {
+export const Unfold: React.FC<{u: number; px: number; compassSpin: number; compassRing: number; title: string; subtitle: string; frame: number; glow: number}> = ({
+	u,
+	px,
+	compassSpin,
+	compassRing,
+	title,
+	subtitle,
+	frame,
+	glow,
+}) => {
 	const W = PAPER_W;
 	const H = PAPER_H;
 	// gatefold: left + right flaps swing open (slightly staggered)
 	const hOpen = 1;
-	const vOpenL = easeInOut(clamp01((u - 0.08) / 0.7));
-	const vOpenR = easeInOut(clamp01((u - 0.22) / 0.78));
+	// the two covers open like heavy doors: a short crack, then the swing
+	const door = (x: number) => {
+		const c = clamp01(x);
+		return c < 0.15 ? 0.05 * easeOut(c / 0.15) : 0.05 + 0.95 * easeInOut((c - 0.15) / 0.85);
+	};
+	const vOpenL = door(u / 0.9);
+	const vOpenR = door((u - 0.06) / 0.94);
 	const vOpen = Math.min(vOpenL, vOpenR);
 	const hA = 179 * (1 - hOpen);
 	const vAL = 179.4 * (1 - vOpenL);
@@ -45,7 +59,7 @@ export const Unfold: React.FC<{u: number; px: number; compassSpin: number; compa
 			}
 			const key = `${ri}-${ci}`;
 			// tiny z separation to avoid z-fighting while folded
-			const zLift = col.sign > 0 ? 2 : col.sign < 0 ? 1 : 0;
+			const zLift = col.sign > 0 ? 8 : col.sign < 0 ? 5 : 0;
 			pieces.push(
 				<div
 					key={key}
@@ -57,7 +71,7 @@ export const Unfold: React.FC<{u: number; px: number; compassSpin: number; compa
 						height: H,
 						transformStyle: 'preserve-3d',
 						transformOrigin: '0 0',
-						transform: `${tf} translateZ(${zLift * (1 - Math.min(hOpen, vOpen))}px)`,
+						transform: `translateZ(${zLift * (1 - vOpen)}px) ${tf}`,
 					}}
 				>
 					{/* front */}
@@ -70,6 +84,7 @@ export const Unfold: React.FC<{u: number; px: number; compassSpin: number; compa
 							height: row.h,
 							overflow: 'hidden',
 							backfaceVisibility: 'hidden',
+							visibility: col.sign !== 0 && (col.sign > 0 ? vAL : vAR) > 90 ? 'hidden' : 'visible',
 						}}
 					>
 						<svg width={col.w} height={row.h} viewBox={`${col.x} ${row.y} ${col.w} ${row.h}`} style={{display: 'block'}}>
@@ -88,14 +103,15 @@ export const Unfold: React.FC<{u: number; px: number; compassSpin: number; compa
 							height: row.h,
 							backfaceVisibility: 'hidden',
 							transform: 'rotateY(180deg)',
-							backgroundImage: `linear-gradient(rgba(60,30,8,${0.25 + 0.25 * (1 - tilt)}), rgba(30,14,2,0.45)), url(${staticFile('textures/parchment.jpg')})`,
-							backgroundSize: `100% 100%, ${W}px ${H}px`,
-							backgroundPosition: `0 0, ${-col.x}px ${-row.y}px`,
+							backgroundImage: col.sign !== 0 ? `url(${staticFile('textures/leather.jpg')})` : `url(${staticFile('textures/parchment.jpg')})`,
+							backgroundSize: col.sign !== 0 ? `${W / 2}px ${H}px` : `${W}px ${H}px`,
+							backgroundPosition: col.sign > 0 ? '0px 0px' : col.sign < 0 ? `${-W / 4}px 0px` : `${-col.x}px 0px`,
+							boxShadow: col.sign !== 0 ? 'inset 0 0 60px rgba(0,0,0,0.5)' : undefined,
 						}}
 					>
 						{col.sign !== 0 ? (
 							<svg width={col.w} height={row.h} viewBox={`${col.sign > 0 ? 0 : W / 4} 0 ${col.w} ${row.h}`} style={{display: 'block'}}>
-								<Cover w={W / 2} h={H} title={title} />
+								<Cover w={W / 2} h={H} title={title} subtitle={subtitle} frame={frame} glow={glow} idp={`cv${ci}`} />
 							</svg>
 						) : null}
 					</div>
@@ -104,7 +120,7 @@ export const Unfold: React.FC<{u: number; px: number; compassSpin: number; compa
 		}),
 	);
 
-	const drop = easeOut(clamp01(u / 0.12));
+	const drop = 1;
 	return (
 		<div style={{position: 'absolute', left: 0, top: 0, width: W, height: H, transformStyle: 'preserve-3d', transform: `translate3d(0px, 0px, ${(1 - drop) * 320}px)`}}>
 			{/* contact shadow on the table */}

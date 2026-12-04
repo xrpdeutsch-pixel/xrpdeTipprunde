@@ -35,19 +35,20 @@ export const FoodReise: React.FC<IntroProps> = (props) => {
 	const shake = shakeAt(frame, impacts);
 
 	// compass animation (Scene 1 spin, then a lazy drift)
-	const compassSpin = -540 * (1 - easeOut(range(frame, 0, 80))) + Math.sin(frame / 22) * 3;
-	const compassRing = 90 * (1 - easeInOut(range(frame, 0, 70))) + frame * 0.05;
+	const compassSpin = -540 * (1 - easeOut(range(frame, T.unfoldStart, T.diveEnd))) + Math.sin(frame / 22) * 3;
+	const compassRing = 90 * (1 - easeInOut(range(frame, T.unfoldStart, T.diveEnd))) + frame * 0.05;
 
 	const unfolding = frame <= T.unfoldEnd;
-	const u = range(frame, 2, T.unfoldEnd);
+	const u = range(frame, T.unfoldStart, T.unfoldEnd);
+	const logoGlow = 0.5 + 0.5 * Math.sin(frame / 9) * Math.sin(frame / 9);
 
 	// screen-constant helpers
 	const k = (screenPx: number) => screenPx / px;
 	const soft = (screenPx: number, p = 0.5) => screenPx / Math.pow(px, p);
 
 	const plane = planeAt(tl, frame);
-	const planeVisible = frame >= T.diveEnd - 30;
-	const planeIn = easeOut(range(frame, T.diveEnd - 30, T.diveEnd - 8));
+	const planeVisible = frame >= T.diveEnd - 24;
+	const planeIn = easeOut(range(frame, T.diveEnd - 24, T.diveEnd - 2));
 	const parked = plane.alt === 0 && plane.legIndex >= 0;
 	const planeScale = k(250) * (0.75 + 0.35 * plane.alt) * (parked ? 0.9 : 1) * (0.4 + 0.6 * planeIn);
 	const shadowOff = (10 + 70 * plane.alt) * (2 - planeIn);
@@ -90,7 +91,7 @@ export const FoodReise: React.FC<IntroProps> = (props) => {
 							transform: `rotate(${cam.rot}deg) scale(${px}) translate(${-cam.cx}px, ${-cam.cy}px)`,
 						}}
 					>
-						<Unfold u={u} px={px} compassSpin={compassSpin} compassRing={compassRing} title={props.title} />
+						<Unfold u={u} px={px} compassSpin={compassSpin} compassRing={compassRing} title={props.title} subtitle={props.subtitle} frame={frame} glow={logoGlow} />
 					</div>
 				) : (
 					<svg width={VW} height={VH} style={{position: 'absolute', left: 0, top: 0}}>
@@ -165,7 +166,16 @@ export const FoodReise: React.FC<IntroProps> = (props) => {
 				)}
 			</div>
 
+			{/* golden light spilling out of the opening book */}
+			<AbsoluteFill
+				style={{
+					background: 'radial-gradient(ellipse 30% 55% at 50% 50%, rgba(255,214,140,0.9) 0%, rgba(255,170,70,0.35) 45%, rgba(0,0,0,0) 100%)',
+					mixBlendMode: 'screen',
+					opacity: Math.sin(Math.PI * range(frame, T.unfoldStart + 4, T.unfoldEnd)) * 0.75,
+				}}
+			/>
 			<Atmosphere frame={frame} />
+			<AbsoluteFill style={{background: '#000', opacity: 1 - easeOut(range(frame, 0, 26))}} />
 			<TitleReveal frame={frame} props={props} />
 			{props.outroTransition ? <Outro frame={frame} /> : null}
 			<SoundDesign props={props} tl={tl} />

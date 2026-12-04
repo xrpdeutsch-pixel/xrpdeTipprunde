@@ -4,26 +4,57 @@ import type {CountryDef, DishPlacement, IntroProps} from './config/types';
 import {PAPER_H, PAPER_W, project, type XY} from './geo';
 
 export const FPS = 30;
-export const DURATION = 600; // 20 s
 export const SW = 3840;
 export const SH = 2160;
-export const DISH_SIZE = 120;
-export const HERO = 1.4; // dishes are drawn bigger while the camera is at their country // world units (drawing box 200 -> 112 units)
+export const DISH_SIZE = 120; // world units (drawing box 200 -> 120 units)
+export const HERO = 1.4; // dishes are drawn bigger while the camera is at their country
 
-/* Master timing (frames @30fps). Scene 1 = 0–90, Scene 2 = 90–420, Scene 3 = 420–600 */
+/* Pacing (frames @30fps). Change these to make the journey faster / slower. */
+export const PACE = {
+	bookHold: 96, // leather book on the table before it opens (3.2 s)
+	open: 60, // the covers swing open (2 s)
+	dive: 60, // camera dives to the start country
+	perStop: 96, // flight + stay per country in the universal tour (3.2 s)
+	landStop: 270, // the one flight in the country-specific variant (9 s)
+	pull: 72, // pull back to the whole world map
+	titleHold: 84, // title on screen before the transition
+	out: 36, // ink transition
+};
+
+/** Master timing – filled in by buildTimeline() (depends on the number of stops). */
 export const T = {
-	unfoldEnd: 44,
-	diveStart: 40,
-	diveEnd: 86,
-	legsStart: 86,
-	legsEnd: 420,
-	pullStart: 420,
-	pullEnd: 478,
-	titleHit: 490,
-	subHit: 516,
-	sealHit: 540,
-	outStart: 566,
-	end: DURATION,
+	unfoldStart: 0,
+	unfoldEnd: 0,
+	diveStart: 0,
+	diveEnd: 0,
+	legsStart: 0,
+	legsEnd: 0,
+	pullStart: 0,
+	pullEnd: 0,
+	titleHit: 0,
+	subHit: 0,
+	sealHit: 0,
+	outStart: 0,
+	end: 0,
+};
+type Timing = typeof T;
+
+export const computeTiming = (props: Pick<IntroProps, 'stops' | 'variant'>): Timing => {
+	const unfoldStart = PACE.bookHold;
+	const unfoldEnd = unfoldStart + PACE.open;
+	const diveStart = unfoldEnd - 6;
+	const diveEnd = diveStart + PACE.dive;
+	const legsStart = diveEnd;
+	const n = Math.max(1, props.stops.length);
+	const legsEnd = legsStart + (props.variant === 'land' ? PACE.landStop * n : PACE.perStop * n);
+	const pullStart = legsEnd;
+	const pullEnd = pullStart + PACE.pull;
+	const titleHit = pullEnd + 14;
+	const subHit = titleHit + 30;
+	const sealHit = subHit + 24;
+	const outStart = subHit + PACE.titleHold;
+	const end = outStart + PACE.out;
+	return {unfoldStart, unfoldEnd, diveStart, diveEnd, legsStart, legsEnd, pullStart, pullEnd, titleHit, subHit, sealHit, outStart, end};
 };
 
 export const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
@@ -110,6 +141,7 @@ const stopView = (def: CountryDef, xy: XY, labelXY: XY, dishes: {xy: XY; size: n
 const memo = new Map<string, Timeline>();
 
 export const buildTimeline = (props: IntroProps): Timeline => {
+	Object.assign(T, computeTiming(props));
 	const key = JSON.stringify([props.origin, props.stops, props.dishOverride, props.variant]);
 	const hit = memo.get(key);
 	if (hit) return hit;
@@ -139,10 +171,10 @@ export const buildTimeline = (props: IntroProps): Timeline => {
 	const stops = props.stops.map((k) => mkStop(k, false));
 	const n = stops.length;
 	const span = T.legsEnd - T.legsStart;
-	const flightShare = n === 1 ? 0.44 : 0.56;
+	const flightShare = n === 1 ? 0.45 : 0.5;
 	const totalFlight = Math.round(span * flightShare);
 	const totalDwell = span - totalFlight;
-	const minF = Math.min(18, Math.floor(totalFlight / Math.max(1, n)));
+	const minF = Math.min(36, Math.floor(totalFlight / Math.max(1, n)));
 
 	const pts = [origin.xy, ...stops.map((s) => s.xy)];
 	const dists = stops.map((_, i) => Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]));
@@ -178,8 +210,8 @@ export const buildTimeline = (props: IntroProps): Timeline => {
 		impacts.push(arrive);
 		// dish timing
 		const window = s.leave - arrive + (i < n - 1 ? flights[i + 1] ?? 0 : 30);
-		const dur = Math.max(26, Math.min(64, window * 0.8));
-		const stagger = Math.min(n === 1 ? 26 : 7, (s.leave - arrive) * 0.3);
+		const dur = Math.max(30, Math.min(n === 1 ? 70 : 60, window * 0.8));
+		const stagger = Math.min(n === 1 ? 30 : 12, (s.leave - arrive) * 0.3);
 		s.dishes.forEach((dsh, j) => {
 			dsh.start = arrive + 4 + j * stagger;
 			dsh.dur = dur;
@@ -243,11 +275,18 @@ export const cameraAt = (tl: Timeline, frame: number, variant: IntroProps['varia
 	let rot = 0;
 	let tilt = 0;
 
-	if (frame < T.diveStart) {
-		const t = range(frame, 0, T.diveStart);
-		v = [fullView[0], fullView[1], fullView[2] * lerp(1.04, 0.98, easeOut(t))];
-		rot = lerp(-7, -2, easeOut(t));
-		tilt = lerp(40, 14, easeOut(range(frame, 0, T.unfoldEnd)));
+	if (frame < T.unfoldStart) {
+		// the closed book: slow, heavy push-in
+		const t = range(frame, 0, T.unfoldStart);
+		v = [fullView[0], fullView[1] + 30, fullView[2] * lerp(0.86, 0.72, easeOut(t))];
+		rot = lerp(-12, -6, easeInOut(t));
+		tilt = lerp(50, 38, easeOut(t));
+	} else if (frame < T.diveStart) {
+		// covers open, camera rises to reveal the whole map
+		const t = easeInOut(range(frame, T.unfoldStart, T.diveStart));
+		v = [fullView[0], fullView[1] + 30 * (1 - t), fullView[2] * lerp(0.72, 0.98, t)];
+		rot = lerp(-6, -2, t);
+		tilt = lerp(38, 14, t);
 	} else if (frame < T.diveEnd) {
 		const t = easeInOut(range(frame, T.diveStart, T.diveEnd));
 		const a: View = [fullView[0], fullView[1], fullView[2] * 0.98];

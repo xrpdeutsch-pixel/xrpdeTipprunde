@@ -9,7 +9,7 @@ import type {IntroProps} from './types';
 export const UNIVERSAL: IntroProps = {
 	variant: 'universal',
 	origin: 'deutschland',
-	stops: ['mexiko', 'italien', 'tuerkei', 'libanon', 'indien', 'thailand', 'japan'],
+	stops: ['italien', 'tuerkei', 'libanon', 'indien', 'japan'],
 	title: 'SINAN & LOUIS',
 	subtitle: 'FOOD-REISE',
 	showFlags: true,

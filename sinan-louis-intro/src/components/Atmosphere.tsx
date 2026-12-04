@@ -17,7 +17,7 @@ const MOTES = (() => {
 
 /** Screen-space cinematography: warm key light, light sweep, vignette, dust, flicker and film grain. */
 export const Atmosphere: React.FC<{frame: number}> = ({frame}) => {
-	const sweep = range(frame, 4, 60);
+	const sweep = range(frame, 28, T.unfoldStart + 6);
 	const sweepX = -40 + sweep * 180; // percent
 	const flicker = 0.92 + 0.05 * Math.sin(frame * 0.7) + 0.03 * Math.sin(frame * 2.3 + 1);
 	const lx = 42 + Math.sin(frame / 90) * 10;

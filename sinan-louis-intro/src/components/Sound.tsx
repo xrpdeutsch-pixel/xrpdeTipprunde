@@ -8,8 +8,11 @@ type Cue = {file: string; from: number; dur?: number; vol: number; fadeOut?: num
 /** Every sound cue is derived from the timeline, so it stays in sync when countries change. */
 export const buildCues = (tl: Timeline, props: IntroProps): Cue[] => {
 	const c: Cue[] = [
-		{file: 'paper_unfold.wav', from: 0, vol: 0.9},
-		{file: 'compass.wav', from: 6, vol: 0.45},
+		{file: 'whoosh_big.wav', from: 0, vol: 0.35},
+		{file: 'riser.wav', from: T.unfoldStart - 64, vol: 0.55},
+		{file: 'title_hit.wav', from: T.unfoldStart, vol: 0.75},
+		{file: 'paper_unfold.wav', from: T.unfoldStart + 6, vol: 0.9},
+		{file: 'compass.wav', from: T.unfoldEnd - 20, vol: 0.45},
 		{file: 'whoosh_big.wav', from: T.diveStart - 4, vol: 0.55},
 		{file: 'pencil_soft.wav', from: tl.origin.arrive, dur: 20, vol: 0.35, fadeOut: 8},
 	];

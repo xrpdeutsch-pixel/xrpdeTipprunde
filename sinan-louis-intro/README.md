@@ -1,15 +1,17 @@
 # SINAN & LOUIS – FOOD-REISE · Intro (Remotion)
 
-Vollständig animiertes, renderbares 20-Sekunden-Intro im Stil einer historischen Schatzkarte.
+Vollständig animiertes, renderbares Intro im Stil einer historischen Schatzkarte.
 4K UHD (3840 × 2160), 16:9, 30 fps, Export als MP4 (H.264).
+
+Länge: **universell (5 Länder) ca. 26 s**, **länderspezifisch ca. 20 s**. Die Länge ergibt sich automatisch aus der Anzahl der Länder; das Tempo steht zentral in `src/timeline.ts` → `PACE` (z. B. `perStop: 96` = 3,2 s pro Land).
 
 ## Ablauf
 
 | Zeit | Szene | Inhalt |
 |---|---|---|
-| 0–3 s | **Die Reise beginnt** | Die gefaltete Karte („Tabula Culinaria“) landet auf dem Tisch und klappt in 3D auf. Ein Lichtstreifen wandert über das Pergament, die Kompassrose dreht sich ein. Dann fliegt die Kamera tief über die Karte nach Deutschland, der Startpunkt pulsiert, das Flugzeug erscheint. |
-| 3–14 s | **Die Food-Reise** | Ein Propellerflugzeug fliegt die rote, gestrichelte Route ab, die Kamera folgt mit Zoom-, Neige- und Rollbewegungen. Bei jeder Ankunft: rotes Pinsel-X mit Farbspritzern, Einschlag mit Kamerawackler, das Land wird markiert, die Flagge erscheint, der Ländername wird in Kartenschrift geschrieben, die Gerichte zeichnen sich als Tusche-und-Aquarell-Illustration auf das Pergament. |
-| 14–20 s | **Die große Enthüllung** | Die Kamera fährt auf die ganze Weltkarte mit allen Routen, X-Markierungen und Gerichten zurück. „SINAN & LOUIS“ knallt als goldener 3D-Schriftzug herunter (Staub, Schockwelle, Blitz), „FOOD-REISE“ folgt als roter Gummistempel. Zum Schluss flutet schwarze Tinte das Bild – harter Schnitt ins Video. |
+| 0–7 s | **Die Reise beginnt** | Aus dem Dunkel: ein ledergebundenes Kartenbuch mit Goldprägung und eurem Logo als Medaillon. Ein Goldglanz wandert über die Prägung, das Logo glüht rot. Mit tiefem Schlag öffnen sich die beiden Buchdeckel wie Flügeltüren, goldenes Licht strömt heraus, die Weltkarte liegt offen, die Kompassrose dreht sich ein. Dann fliegt die Kamera tief über die Karte nach Deutschland. |
+| 7–22 s | **Die Food-Reise** | Ein Propellerflugzeug fliegt die rote, gestrichelte Route ab, die Kamera folgt mit Zoom-, Neige- und Rollbewegungen. Bei jeder Ankunft: rotes Pinsel-X mit Farbspritzern, Einschlag mit Kamerawackler, das Land wird markiert, die Flagge erscheint, der Ländername wird in Kartenschrift geschrieben, die Gerichte zeichnen sich als Tusche-und-Aquarell-Illustration auf das Pergament. |
+| 22–26 s | **Die große Enthüllung** | Die Kamera fährt auf die ganze Weltkarte mit allen Routen, X-Markierungen und Gerichten zurück. „SINAN & LOUIS“ knallt als goldener 3D-Schriftzug herunter (Staub, Schockwelle, Blitz), „FOOD-REISE“ folgt als roter Gummistempel. Zum Schluss flutet schwarze Tinte das Bild – harter Schnitt ins Video. |
 
 ## Schnellstart
 
@@ -30,7 +32,7 @@ Render-Dauer 4K: je nach Rechner ca. 15–40 min. Für mehr Tempo `--concurrency
 
 Beide sind in `src/config/presets.ts` definiert und in Remotion Studio als eigene Komposition auswählbar:
 
-- **FoodReiseUniversal** – Deutschland → Mexiko → Italien → Türkei → Libanon → Indien → Thailand → Japan
+- **FoodReiseUniversal** – Deutschland → Italien → Türkei → Libanon → Indien → Japan (Mexiko und Thailand sind ebenfalls fertig hinterlegt und können in `stops` ergänzt werden – jedes Land verlängert das Intro um 3,2 s)
 - **FoodReiseLand** – Deutschland → ein Land (Standard: Türkei). Längerer, ruhigerer Flug, größere Gerichte, die einzeln nacheinander erscheinen, langsamer Kamera-Orbit.
 
 ### Für eine neue Folge das Land wechseln
@@ -86,7 +88,7 @@ tuerkei: {
 - **Soundeffekte** (Pergament, Kompass, Zeichengeräusche, Flugzeug, Whooshes, Einschläge, Titel-Impact, Stempel, Riser, Outro) sind **selbst synthetisiert** (`scripts/gen_sfx.py`) – keine fremden Samples, daher keine Lizenzfragen. Sie werden automatisch aus der Timeline getimt, passen also auch nach Länderwechsel.
 - **Musik** ist bewusst **nicht** enthalten: Epische Orchestermusik muss lizenziert werden (z. B. Artlist, Epidemic Sound, Musicbed, Audio Network – Lizenz für YouTube/Social prüfen).
   Datei nach `public/audio/music.mp3` legen und in `presets.ts` `musicFile: 'audio/music.mp3'` setzen.
-  Schnittpunkte für die Musik: Ankunft der Länder (Impacts), **Titel-Hit bei 16,33 s (Frame 490)**, Stempel bei 17,2 s (Frame 516), Schwarz ab 20,0 s.
+  Schnittpunkte für die Musik (universell): Buch öffnet bei 3,2 s, Ankunft der Länder (Impacts), **Titel-Hit bei ca. 22,9 s**, Stempel 1 s danach. Exakte Frames: `T.unfoldStart`, `T.titleHit`, `T.subHit` in `src/timeline.ts`.
 - Lautstärke: `musicVolume`, `sfxVolume`; Effekte abschalten: `sfx: false`.
 - Kein Voiceover enthalten – Platz für eure eigene Stimme.
 
@@ -96,7 +98,7 @@ tuerkei: {
 |---|---|
 | `title` / `subtitle` | Schriftzüge der Enthüllung |
 | `showDishLabels` | Bildunterschriften unter den Gerichten |
-| `showLogoSeal` | stempelt euer rundes Logo (`public/logo.jpg`) als Wachssiegel neben den Titel |
+| `showLogoSeal` | stempelt euer Logo zusätzlich als Wachssiegel neben den Titel (auf dem Buchcover ist es immer) |
 | `outroTransition` | Tinten-Übergang ins Schwarz am Ende (aus = Titel bleibt stehen) |
 
 ## Technik
