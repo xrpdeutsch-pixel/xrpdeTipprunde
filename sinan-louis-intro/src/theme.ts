@@ -1,0 +1,9 @@
+export const INK = '#3a2412';
+export const INK_SOFT = '#5a3a1e';
+export const RED = '#b3161c';
+export const RED_DARK = '#7d0d10';
+export const PAPER_LIGHT = '#ecd7a8';
+export const FONT_MAP = "'IM Fell English SC', serif";
+export const FONT_ITALIC = "'IM Fell English', serif";
+export const FONT_TITLE = "'Cinzel Decorative', serif";
+export const FONT_CAPS = "'Cinzel', serif";
