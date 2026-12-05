@@ -1,7 +1,7 @@
 import React from 'react';
 import {Audio, Sequence, staticFile} from 'remotion';
 import type {IntroProps} from '../config/types';
-import {T, type Timeline} from '../timeline';
+import {T, voiceoverCues, type Timeline} from '../timeline';
 
 type Cue = {file: string; from: number; dur?: number; vol: number; fadeOut?: number};
 
@@ -37,13 +37,32 @@ export const buildCues = (tl: Timeline, props: IntroProps): Cue[] => {
 	return c;
 };
 
+/** Music ducking under the voice: 1 = full, ~0.42 while someone speaks (smooth 8-frame ramps). */
+export const duckAt = (frame: number, vo: {from: number; dur: number}[]) => {
+	let d = 1;
+	for (const v of vo) {
+		const a = v.from - 6;
+		const b = v.from + v.dur + 4;
+		const inR = Math.min(1, Math.max(0, (frame - a) / 8));
+		const outR = Math.min(1, Math.max(0, (b + 8 - frame) / 8));
+		d = Math.min(d, 1 - 0.58 * Math.min(inR, outR));
+	}
+	return d;
+};
+
 export const SoundDesign: React.FC<{props: IntroProps; tl: Timeline}> = ({props, tl}) => {
 	const cues = props.sfx ? buildCues(tl, props) : [];
+	const vo = props.voiceover ? voiceoverCues(tl) : [];
 	return (
 		<>
 			{props.musicFile ? (
-				<Audio src={staticFile(props.musicFile)} volume={props.musicVolume} />
+				<Audio src={staticFile(props.musicFile)} volume={(f) => props.musicVolume * duckAt(f, vo)} />
 			) : null}
+			{vo.map((v, i) => (
+				<Sequence key={`vo${i}`} from={v.from} layout="none">
+					<Audio src={staticFile(v.file)} volume={props.voVolume} />
+				</Sequence>
+			))}
 			{cues.map((q, i) => (
 				<Sequence key={i} from={q.from} durationInFrames={q.dur} layout="none">
 					<Audio

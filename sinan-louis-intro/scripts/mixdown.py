@@ -13,7 +13,11 @@ def load(p):
     return x if x.ndim == 2 else np.stack([x, x], 1)
 if c['music']:
     m = load('public/' + c['music'])[:n]
-    out[:len(m)] += m * c['musicVolume']
+    duck = np.interp(np.arange(len(m)) / SR * 30, np.arange(len(c['duck'])), c['duck'])
+    out[:len(m)] += m * c['musicVolume'] * duck[:, None]
+for q in c.get('vo', []):
+    x = load('public/' + q['file']); i = int(q['from'] / 30 * SR); x = x[: n - i]
+    out[i:i + len(x)] += x * c['voVolume']
 for q in c['cues']:
     x = load('public/audio/sfx/' + q['file'])
     if q.get('dur'):

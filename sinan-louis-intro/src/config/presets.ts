@@ -19,6 +19,8 @@ export const UNIVERSAL: IntroProps = {
 	musicVolume: 0.72,
 	sfx: true,
 	sfxVolume: 0.45,
+	voiceover: true,
+	voVolume: 1,
 	outroTransition: true,
 };
 

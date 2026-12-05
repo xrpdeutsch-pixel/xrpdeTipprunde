@@ -74,6 +74,9 @@ export type IntroProps = {
 	/** Built-in, self-synthesised sound effects (royalty-free, made for this project). */
 	sfx: boolean;
 	sfxVolume: number;
+	/** Use the recorded voiceover (public/audio/vo, see src/config/voiceover.json). */
+	voiceover: boolean;
+	voVolume: number;
 	/** End with the ink transition to black (true) or hold the title (false). */
 	outroTransition: boolean;
 };

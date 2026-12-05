@@ -2,6 +2,11 @@ import {interpolateZoom} from 'd3-interpolate';
 import {COUNTRIES} from './config/countries';
 import type {CountryDef, DishPlacement, IntroProps} from './config/types';
 import {PAPER_H, PAPER_W, project, type XY} from './geo';
+import VO from './config/voiceover.json';
+
+export const VO_LINES = VO as {file: string; text: string; dur: number}[];
+/** Where the word "Food-Reise" starts inside the last voiceover line (s) – the stamp lands there. */
+export const VO_STAMP_OFFSET = 1.45;
 
 export const FPS = 30;
 export const SW = 3840;
@@ -39,7 +44,7 @@ export const T = {
 };
 type Timing = typeof T;
 
-export const computeTiming = (props: Pick<IntroProps, 'stops' | 'variant'>): Timing => {
+export const computeTiming = (props: Pick<IntroProps, 'stops' | 'variant' | 'voiceover'>): Timing => {
 	const unfoldStart = PACE.bookHold;
 	const unfoldEnd = unfoldStart + PACE.open;
 	const diveStart = unfoldEnd - 6;
@@ -50,9 +55,17 @@ export const computeTiming = (props: Pick<IntroProps, 'stops' | 'variant'>): Tim
 	const pullStart = legsEnd;
 	const pullEnd = pullStart + PACE.pull;
 	const titleHit = pullEnd + 14;
-	const subHit = titleHit + 30;
+	let subHit = titleHit + 30;
+	let outStart = subHit + PACE.titleHold;
+	if (props.voiceover) {
+		// title hit -> line 8, line 9, line 10; the FOOD-REISE stamp lands on the spoken word
+		const l8 = titleHit + 6;
+		const l9 = l8 + Math.round((VO_LINES[7].dur + 0.15) * FPS);
+		const l10 = l9 + Math.round((VO_LINES[8].dur + 0.12) * FPS);
+		subHit = l10 + Math.round(VO_STAMP_OFFSET * FPS);
+		outStart = Math.max(subHit + 40, l10 + Math.round((VO_LINES[9].dur + 0.5) * FPS));
+	}
 	const sealHit = subHit + 24;
-	const outStart = subHit + PACE.titleHold;
 	const end = outStart + PACE.out;
 	return {unfoldStart, unfoldEnd, diveStart, diveEnd, legsStart, legsEnd, pullStart, pullEnd, titleHit, subHit, sealHit, outStart, end};
 };
@@ -228,6 +241,37 @@ export const buildTimeline = (props: IntroProps): Timeline => {
 	const tl: Timeline = {origin, stops, legs, fullView, revealView, impacts};
 	memo.set(key, tl);
 	return tl;
+};
+
+/* --------------------------- voiceover ---------------------------- */
+export type VoCue = {file: string; text: string; from: number; dur: number};
+
+export const voiceoverCues = (tl: Timeline): VoCue[] => {
+	const f = (sec: number) => Math.round(sec * FPS);
+	const L = VO_LINES;
+	const at: number[] = [];
+	at[0] = 6; // over the closed book
+	at[1] = T.unfoldStart + 10; // right after the book bursts open
+	at[2] = Math.max(at[1] + f(L[1].dur + 0.15), T.unfoldStart + f(3.4));
+	// "Jedes Land / Jede Kultur / Jedes Gericht" on landings
+	const arr = tl.legs.map((l) => l.arrive);
+	const earliest = at[2] + f(L[2].dur + 0.3);
+	let slots: number[];
+	if (arr.length >= 4) slots = arr.slice(1, 4);
+	else {
+		const a0 = Math.max(arr[0] ?? earliest, earliest);
+		slots = [a0, a0 + f(1.6), a0 + f(3.2)];
+	}
+	let prev = earliest;
+	slots.forEach((s, i) => {
+		at[3 + i] = Math.max(s, prev);
+		prev = at[3 + i] + f(L[3 + i].dur + 0.2);
+	});
+	at[6] = Math.max(T.pullStart, prev);
+	at[7] = T.titleHit + 6;
+	at[8] = at[7] + f(L[7].dur + 0.15);
+	at[9] = at[8] + f(L[8].dur + 0.12);
+	return L.map((l, i) => ({file: l.file, text: l.text, from: at[i], dur: f(l.dur)}));
 };
 
 /* ----------------------------- camera ----------------------------- */

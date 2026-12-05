@@ -1,0 +1,52 @@
+[
+ {
+  "file": "audio/vo/line1.wav",
+  "text": "Manche suchen Gold …",
+  "dur": 2.95
+ },
+ {
+  "file": "audio/vo/line2.wav",
+  "text": "… wir auch! Haha.",
+  "dur": 3.04
+ },
+ {
+  "file": "audio/vo/line3.wav",
+  "text": "Aber vor allem suchen wir das Beste – auch aus deiner Stadt!",
+  "dur": 4.15
+ },
+ {
+  "file": "audio/vo/line4.wav",
+  "text": "Jedes Land.",
+  "dur": 1.13
+ },
+ {
+  "file": "audio/vo/line5.wav",
+  "text": "Jede Kultur.",
+  "dur": 1.14
+ },
+ {
+  "file": "audio/vo/line6.wav",
+  "text": "Jedes Gericht.",
+  "dur": 1.37
+ },
+ {
+  "file": "audio/vo/line7.wav",
+  "text": "Eine Welt. Zwei Freunde. Ein Ziel …",
+  "dur": 2.07
+ },
+ {
+  "file": "audio/vo/line8.wav",
+  "text": "… und viele Diskussionen.",
+  "dur": 2.7
+ },
+ {
+  "file": "audio/vo/line9.wav",
+  "text": "Der Deutsche … und der Türke.",
+  "dur": 2.16
+ },
+ {
+  "file": "audio/vo/line10.wav",
+  "text": "Sinan und Louis – Food-Reise!",
+  "dur": 2.7
+ }
+]
