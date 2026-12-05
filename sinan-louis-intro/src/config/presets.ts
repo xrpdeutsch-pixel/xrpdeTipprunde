@@ -15,10 +15,10 @@ export const UNIVERSAL: IntroProps = {
 	showFlags: true,
 	showDishLabels: true,
 	showLogoSeal: false,
-	musicFile: null,
-	musicVolume: 0.9,
+	musicFile: 'audio/music_universal.wav',
+	musicVolume: 0.72,
 	sfx: true,
-	sfxVolume: 0.8,
+	sfxVolume: 0.45,
 	outroTransition: true,
 };
 
@@ -27,4 +27,5 @@ export const LAND: IntroProps = {
 	...UNIVERSAL,
 	variant: 'land',
 	stops: ['tuerkei'],
+	musicFile: 'audio/music_land.wav',
 };

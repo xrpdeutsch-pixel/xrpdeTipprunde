@@ -6,6 +6,7 @@
     "studio": "remotion studio",
     "render": "remotion render FoodReiseUniversal out/food-reise-universal.mp4",
     "render:land": "remotion render FoodReiseLand out/food-reise-land.mp4",
+    "music": "node scripts/dump-timeline.mjs && node out/_tl.mjs > scripts/cues.json && python3 scripts/gen_music.py",
     "render:preview": "remotion render FoodReiseUniversal out/preview-720p.mp4 --scale=0.3333"
   },
   "dependencies": {
