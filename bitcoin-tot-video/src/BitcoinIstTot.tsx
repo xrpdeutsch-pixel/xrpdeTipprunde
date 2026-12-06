@@ -3,7 +3,7 @@ import {AbsoluteFill, Audio, staticFile, useCurrentFrame} from 'remotion';
 import {Chart} from './components/Chart';
 import {C, F} from './theme';
 import {
-	D, DURATION, P, cameraAt, clamp01, easeIn, easeInOut, easeOut, easeOutBack, eraStart, fmt, fmtPct, gainPct, headAt, outroStart, priceAt, range,
+	D, DURATION, ET, OUTRO_HIT1, OUTRO_HIT2, P, cameraAt, clamp01, easeIn, easeInOut, easeOut, easeOutBack, eraStart, fmt, fmtPct, gainPct, headAt, outroStart, priceAt, range,
 } from './timeline';
 
 const AUDIO = true;
@@ -17,7 +17,7 @@ const eraOf = (frame: number) => {
 const shakeAt = (frame: number) => {
 	let a = 0;
 	D.eras.forEach((_, i) => {
-		const f = frame - (eraStart(i) + P.crashEnd);
+		const f = frame - (eraStart(i) + ET(i).crashEnd);
 		if (f >= 0 && f < 18) a = Math.max(a, (1 - f / 18) * 3);
 	});
 	return {x: Math.sin(frame * 2.7) * a, y: Math.cos(frame * 3.3) * a * 0.8};
@@ -47,7 +47,7 @@ const Header: React.FC<{frame: number}> = ({frame}) => {
 	const k = easeOut(range(frame, P.intro - 30, P.intro));
 	const out = 1 - range(frame, outroStart() + 10, outroStart() + 40);
 	const year = Math.floor(h.t);
-	const final = h.phase === 'final' && frame > eraStart(D.eras.length - 1) + P.crashEnd;
+	const final = h.phase === 'final' && frame > eraStart(D.eras.length - 1) + ET(D.eras.length - 1).crashEnd;
 	const txt = final ? D.eras[D.eras.length - 1].low.label : fmt(price);
 	return (
 		<div style={{position: 'absolute', left: 60, right: 60, top: 110, opacity: k * out, transform: `translateY(${(1 - k) * -40}px)`}}>
@@ -71,11 +71,11 @@ const Headline: React.FC<{frame: number}> = ({frame}) => {
 	const e = D.eras[i];
 	const isLast = i === D.eras.length - 1;
 	const f = frame - eraStart(i);
-	const len = isLast ? P.finalEra + 30 : P.era;
+	const len = isLast ? ET(i).len + 30 : ET(i).len;
 	const kin = easeOutBack(clamp01(f / 20), 1.2);
 	const kout = isLast ? range(frame, outroStart(), outroStart() + 26) : range(f, len - 16, len - 2);
 	const words = e.headline.split(' ');
-	const stampF = isLast ? 150 : P.rallyEnd + 8;
+	const stampF = ET(i).stamp;
 	const ks = clamp01((f - stampF) / 9);
 	const strike = clamp01((f - stampF + 6) / 10);
 	const longText = e.headline.length > 100;
@@ -139,7 +139,7 @@ const Gain: React.FC<{frame: number}> = ({frame}) => {
 	const e = D.eras[i];
 	const f = frame - eraStart(i);
 	if (!e.high) {
-		const k = clamp01((f - P.crashEnd) / 12);
+		const k = clamp01((f - ET(i).crashEnd) / 12);
 		if (k <= 0) return null;
 		return (
 			<div style={{position: 'absolute', left: 0, right: 0, top: 1650, textAlign: 'center', opacity: k}}>
@@ -150,11 +150,12 @@ const Gain: React.FC<{frame: number}> = ({frame}) => {
 		);
 	}
 	const g = gainPct(e.low.price, e.high.price);
-	const kc = easeInOut(range(f, P.rallyStart, P.rallyEnd));
-	const vis = clamp01((f - P.rallyStart + 4) / 8) * (1 - range(f, P.era - 16, P.era - 4));
+	const T = ET(i);
+	const kc = easeInOut(range(f, T.rallyStart, T.rallyEnd));
+	const vis = clamp01((f - T.rallyStart + 4) / 8) * (1 - range(f, T.len - 16, T.len - 4));
 	if (vis <= 0) return null;
-	const pop = f >= P.rallyEnd ? easeOut(clamp01((f - P.rallyEnd) / 10)) : 1;
-	const big = f >= P.rallyEnd;
+	const pop = f >= T.rallyEnd ? easeOut(clamp01((f - T.rallyEnd) / 10)) : 1;
+	const big = f >= T.rallyEnd;
 	return (
 		<div style={{position: 'absolute', left: 0, right: 0, top: 1630, textAlign: 'center', opacity: vis}}>
 			<div
@@ -198,9 +199,9 @@ const Outro: React.FC<{frame: number}> = ({frame}) => {
 	const os = outroStart();
 	const f = frame - os;
 	if (f < 0) return null;
-	const k1 = easeOutBack(clamp01((f - 30) / 16), 1.6);
-	const k2 = easeOutBack(clamp01((f - 62) / 16), 2.2);
-	const k3 = clamp01((f - 90) / 16);
+	const k1 = easeOutBack(clamp01((f - OUTRO_HIT1) / 16), 1.6);
+	const k2 = easeOutBack(clamp01((f - OUTRO_HIT2) / 16), 2.2);
+	const k3 = clamp01((f - OUTRO_HIT2 - 30) / 16);
 	const dead = D.eras.filter((e) => e.high).length;
 	return (
 		<>
@@ -225,9 +226,9 @@ const Flash: React.FC<{frame: number}> = ({frame}) => {
 	let green = 0;
 	D.eras.forEach((e, i) => {
 		const s = eraStart(i);
-		const fr = frame - (s + P.crashEnd);
+		const fr = frame - (s + ET(i).crashEnd);
 		if (fr >= 0 && fr < 20) red = Math.max(red, 1 - fr / 20);
-		const fg = frame - (s + P.rallyEnd);
+		const fg = frame - (s + ET(i).rallyEnd);
 		if (e.high && fg >= 0 && fg < 18) green = Math.max(green, 1 - fg / 18);
 	});
 	return (

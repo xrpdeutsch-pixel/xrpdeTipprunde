@@ -1,4 +1,5 @@
 import DATA from './data.json';
+import VO from './vo.json';
 
 export type Point = {t: number; price: number; label: string; year?: string};
 export type Era = {years: string; headline: string; tag: string; low: Point; high: Point | null};
@@ -28,9 +29,29 @@ export const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
 export const easeIn = (t: number) => t * t * t;
 export const easeOutBack = (t: number, s = 1.7) => 1 + (s + 1) * Math.pow(t - 1, 3) + s * Math.pow(t - 1, 2);
 
-export const eraStart = (i: number) => P.intro + i * P.era;
-export const outroStart = () => eraStart(D.eras.length - 1) + P.finalEra;
-export const DURATION = outroStart() + P.outro;
+/* ---------- per-era timing, stretched to fit the voice-over ---------- */
+export const VO_PARTS = VO.parts as unknown as Record<string, [number, number]>;
+const voLen = (k: string) => (VO_PARTS[k] ? Math.ceil((VO_PARTS[k][1] - VO_PARTS[k][0]) * FPS) : 0);
+export type EraTiming = {crashEnd: number; rallyStart: number; rallyEnd: number; stamp: number; len: number; future: number; voHead: number; voRes: number};
+export const VO_LEAD = 10; // headline voice starts this many frames after era start
+export const ERA_T: EraTiming[] = D.eras.map((e, i) => {
+	const h = voLen('h' + i);
+	const r = voLen('r' + i);
+	if (!e.high) {
+		const len = Math.max(P.finalEra, VO_LEAD + h + 34);
+		return {crashEnd: P.crashEnd, rallyStart: 0, rallyEnd: 0, stamp: Math.max(150, VO_LEAD + h + 4), len, future: 100, voHead: VO_LEAD, voRes: -1};
+	}
+	const crashEnd = Math.max(P.crashEnd, VO_LEAD + h + 4);
+	const rallyStart = crashEnd + 12;
+	const rallyEnd = rallyStart + Math.max(P.rallyEnd - P.rallyStart, r - 6);
+	return {crashEnd, rallyStart, rallyEnd, stamp: rallyEnd + 8, len: rallyEnd + 44, future: 0, voHead: VO_LEAD, voRes: rallyStart + 4};
+});
+export const ET = (i: number) => ERA_T[i];
+export const eraStart = (i: number) => P.intro + ERA_T.slice(0, i).reduce((a, t) => a + t.len, 0);
+export const outroStart = () => eraStart(D.eras.length - 1) + ERA_T[D.eras.length - 1].len;
+export const OUTRO_HIT1 = 30;
+export const OUTRO_HIT2 = Math.max(62, OUTRO_HIT1 + voLen('o1') + 8);
+export const DURATION = outroStart() + Math.max(P.outro, OUTRO_HIT2 + voLen('o2') + 70);
 
 export const fmt = (p: number) => Math.round(p).toLocaleString('de-DE') + ' $';
 export const gainPct = (a: number, b: number) => ((b / a - 1) * 100);
@@ -75,15 +96,16 @@ export const headAt = (frame: number): {t: number; era: number; phase: 'intro' |
 		const e = D.eras[i];
 		const s = eraStart(i);
 		const isLast = i === D.eras.length - 1;
-		const end = isLast ? s + P.finalEra : s + P.era;
+		const end = s + ET(i).len;
 		if (frame < end) {
 			const f = frame - s;
+			const T = ET(i);
 			const prev = i === 0 ? D.start : D.eras[i - 1].high;
 			const fromT = prev ? prev.t : e.low.t;
-			if (f < P.crashEnd) return {t: lerp(fromT, e.low.t, easeInOut(range(f, P.headIn, P.crashEnd))), era: i, phase: 'crash'};
+			if (f < T.crashEnd) return {t: lerp(fromT, e.low.t, easeInOut(range(f, P.headIn, T.crashEnd))), era: i, phase: 'crash'};
 			if (!e.high) return {t: e.low.t, era: i, phase: 'final'};
-			if (f < P.rallyStart) return {t: e.low.t, era: i, phase: 'low'};
-			if (f < P.rallyEnd) return {t: lerp(e.low.t, e.high.t, easeInOut(range(f, P.rallyStart, P.rallyEnd))), era: i, phase: 'rally'};
+			if (f < T.rallyStart) return {t: e.low.t, era: i, phase: 'low'};
+			if (f < T.rallyEnd) return {t: lerp(e.low.t, e.high.t, easeInOut(range(f, T.rallyStart, T.rallyEnd))), era: i, phase: 'rally'};
 			return {t: e.high.t, era: i, phase: 'hold'};
 		}
 	}
@@ -118,8 +140,7 @@ export const cameraAt = (frame: number): View => {
 	if (frame >= os) return mixView(eraView(D.eras.length - 1), FULL, easeInOut(range(frame, os, os + 50)));
 	for (let i = 0; i < D.eras.length; i++) {
 		const s = eraStart(i);
-		const isLast = i === D.eras.length - 1;
-		const end = isLast ? s + P.finalEra : s + P.era;
+		const end = s + ET(i).len;
 		if (frame < end) {
 			const cur = eraView(i);
 			if (i === 0) return cur;

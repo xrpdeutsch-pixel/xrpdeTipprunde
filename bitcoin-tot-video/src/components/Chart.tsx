@@ -1,5 +1,5 @@
 import React from 'react';
-import {ANCHORS, D, P, clamp01, easeOut, easeOutBack, eraStart, fmt, headAt, outroStart, priceAt, range, type View} from '../timeline';
+import {ANCHORS, D, ET, clamp01, easeOut, easeOutBack, eraStart, fmt, headAt, outroStart, priceAt, range, type View} from '../timeline';
 import {C, F} from '../theme';
 
 export const BOX = {x0: 70, x1: 1010, y0: 730, y1: 1560};
@@ -89,7 +89,7 @@ export const Chart: React.FC<{frame: number; view: View}> = ({frame, view}) => {
 
 	// ---------- future branch (last era) ----------
 	const last = D.eras.length - 1;
-	const fStart = eraStart(last) + 100;
+	const fStart = eraStart(last) + ET(last).future;
 	const fk = clamp01((frame - fStart) / 70);
 	const lastLow = D.eras[last].low;
 	const fut = D.future;
@@ -177,8 +177,8 @@ export const Chart: React.FC<{frame: number; view: View}> = ({frame, view}) => {
 			{/* markers */}
 			{D.eras.map((e, i) => {
 				const s = eraStart(i);
-				const kLow = range(frame, s + P.crashEnd, s + P.crashEnd + 14);
-				const kHigh = e.high ? range(frame, s + P.rallyEnd, s + P.rallyEnd + 14) : 0;
+				const kLow = range(frame, s + ET(i).crashEnd, s + ET(i).crashEnd + 14);
+				const kHigh = e.high ? range(frame, s + ET(i).rallyEnd, s + ET(i).rallyEnd + 14) : 0;
 				const lx = m.x(e.low.t);
 				const ly = m.y(Math.log10(e.low.price));
 				const out = frame >= os;

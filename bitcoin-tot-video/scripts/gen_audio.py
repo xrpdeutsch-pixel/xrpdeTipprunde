@@ -289,13 +289,13 @@ for i, e in enumerate(eras):
 # outro
 o = cues['outro']
 sfx(whoosh(1.1), o - 0.1, gain=0.5)
-sfx(boom(3.0), o + 30 / 30, gain=0.15, send=0.5)
-music(kick(), o + 30 / 30, gain=0.35)
-sfx(reverse_swell(1.0), o + 62 / 30 - 1.0, gain=0.25)
-sfx(boom(4.0), o + 62 / 30, gain=0.3, send=0.7)
-music(kick(), o + 62 / 30, gain=0.5)
-music(pad_chord([45, 52, 57, 59, 64, 71], DUR - o - 2, cutoff=2600, att=0.05, rel=2.2), o + 62 / 30, gain=0.3, send=0.8)
-sfx(shimmer(DUR - o - 2.2, (81, 83, 88, 95)), o + 62 / 30, gain=0.25, send=0.8)
+sfx(boom(3.0), cues['hit1'], gain=0.15, send=0.5)
+music(kick(), cues['hit1'], gain=0.35)
+sfx(reverse_swell(1.0), cues['hit2'] - 1.0, gain=0.25)
+sfx(boom(4.0), cues['hit2'], gain=0.3, send=0.7)
+music(kick(), cues['hit2'], gain=0.5)
+music(pad_chord([45, 52, 57, 59, 64, 71], DUR - o - 2, cutoff=2600, att=0.05, rel=2.2), cues['hit2'], gain=0.3, send=0.8)
+sfx(shimmer(DUR - o - 2.2, (81, 83, 88, 95)), cues['hit2'], gain=0.25, send=0.8)
 
 # ------------------------------------------------------------------ mix
 def reverb(x, secs=2.6):
@@ -306,15 +306,52 @@ def reverb(x, secs=2.6):
     return signal.fftconvolve(x, irl)[:N] * 0.05, signal.fftconvolve(x, irr)[:N] * 0.05
 
 vl, vr = reverb(VERB)
-outL = L + FX[0] + vl
-outR = R + FX[1] + vr
-# gentle bus compression via soft clip + normalise
-mix = np.stack([outL, outR])
-mix = hp(mix, 25)
-mix = np.tanh(mix * 1.1) / np.tanh(1.1)
+bed = np.stack([L + FX[0] + vl, R + FX[1] + vr])
+bed = hp(bed, 25)
+bed = np.tanh(bed * 1.1) / np.tanh(1.1)
+
+# ---------------- voice-over: cut, place, balance, duck ----------------
+import subprocess
+VO = np.zeros(N)
+vo_cfg = json.load(open(os.path.join(ROOT, 'src', 'vo.json')))
+src = os.path.join(ROOT, 'public', vo_cfg['source'])
+if os.path.exists(src) and cues.get('vo'):
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', src, '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
+    voice = np.frombuffer(raw, dtype=np.float32).astype(float)
+    for c in cues['vo']:
+        a, b = c['src']
+        i0 = max(0, int((a - 0.04) * SR)); i1 = min(len(voice), int((b + 0.12) * SR))
+        seg = voice[i0:i1].copy()
+        f = int(0.015 * SR); seg[:f] *= np.linspace(0, 1, f); seg[-f:] *= np.linspace(1, 0, f)
+        j = int(c['at'] * SR); seg = seg[: N - j]
+        VO[j:j + len(seg)] += seg
+
+def rms_db(x, gate=-50):
+    w = int(0.4 * SR); n = len(x) // w
+    r = np.sqrt(np.mean(x[: n * w].reshape(n, w) ** 2, axis=1) + 1e-12)
+    db = 20 * np.log10(r); db = db[db > gate]
+    return 10 * np.log10(np.mean(10 ** (db / 10))) if len(db) else -99
+
+has_vo = np.any(VO)
+if has_vo:
+    VO *= 10 ** ((-17 - rms_db(VO)) / 20)          # voice level
+    bed *= 10 ** ((-23 - rms_db(bed.mean(0))) / 20)  # music+fx bed 6 dB under the voice overall
+    # sidechain ducking: a further -7 dB while speaking, smooth attack/release
+    lvl = np.abs(VO)
+    w = int(0.05 * SR); lvl = np.convolve(lvl, np.ones(w) / w, 'same')
+    act = (lvl > 10 ** (-42 / 20)).astype(float)
+    hold = int(0.35 * SR); act = np.convolve(act, np.ones(hold), 'same') > 0
+    act = act.astype(float)
+    sm = int(0.25 * SR); act = np.convolve(act, np.ones(sm) / sm, 'same')
+    duck = 1 - (1 - 10 ** (-7 / 20)) * act
+    bed *= duck
+    VO = hp(VO, 80)
+
+mix = bed + VO[None, :]
 fade = np.ones(N); fl = int(0.6 * SR); fade[-fl:] = np.linspace(1, 0, fl)
 mix *= fade
-mix *= 0.89 / np.max(np.abs(mix))
+pk = np.max(np.abs(mix))
+mix = np.tanh(mix / pk * 1.2) / np.tanh(1.2) * 0.89
 os.makedirs(os.path.join(ROOT, 'public', 'audio'), exist_ok=True)
 wavfile.write(os.path.join(ROOT, 'public', 'audio', 'soundtrack.wav'), SR, (mix.T * 32767).astype(np.int16))
-print('ok', DUR, 's')
+print('ok', round(DUR, 2), 's, voice:', bool(has_vo))
