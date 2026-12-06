@@ -205,7 +205,7 @@ def crash_section(t0, t1, intensity=1.0):
     n = int((d + 0.3) * SR); t = tt(n)
     f = mtof(33) * 2 ** (-np.clip(t / d, 0, 1) * 2 / 12)
     drone = np.tanh(signal.sawtooth(2 * np.pi * np.cumsum(f) / SR) * 2) * env(n, 0.1, 0.3)
-    music(lp(drone, 500), t0, gain=0.22)
+    music(lp(drone, 500), t0, gain=0.08)
     # 8th bass pulse
     for i, tb in enumerate(grid(t0, t1, BEAT / 2)):
         m = CRASH_PROG[int((tb - t0) / (BEAT * 2)) % 4]
@@ -222,10 +222,10 @@ def rally_section(t0, t1, tag_end):
     d = t1 - t0
     beats = grid(t0, tag_end, BEAT)
     for tb in beats:
-        music(kick(), tb, gain=0.7)
+        music(kick(), tb, gain=0.45)
         music(hat(True), tb + BEAT / 2, gain=0.22, pan=-0.2)
     for tb in grid(t0 + BEAT, tag_end, BEAT * 2):
-        music(snare_clap(), tb, gain=0.42, send=0.3)
+        music(snare_clap(), tb, gain=0.25, send=0.3)
     for i, tb in enumerate(grid(t0, tag_end, BEAT / 4)):
         music(hat(), tb, gain=0.1 + 0.06 * (i % 2), pan=0.35)
     # chords: 1 chord per 2 beats
@@ -246,26 +246,24 @@ def hold_section(t0, t1, chord):
     music(bass_note(chord[0] - 12, d * 0.9, 1000), t0, gain=0.4)
 
 # intro: glitchy hit + title
-music(kick(), 0.05, gain=0.9)
-sfx(boom(2.2), 0.05, gain=0.55, send=0.4)
-sfx(glitch(), 0.05, gain=0.6)
-sfx(glitch(0.4), 34 / 30, gain=0.8)
+music(kick(), 0.05, gain=0.4)
+sfx(boom(2.2), 0.05, gain=0.2, send=0.4)
 music(pad_chord([45, 52, 57, 60], cues['intro'] + 0.3, cutoff=900, att=0.6, rel=0.4), 0, gain=0.25, send=0.5)
-sfx(riser(1.6), cues['intro'] - 1.6, gain=0.5, send=0.3)
+sfx(riser(1.6), cues['intro'] - 1.6, gain=0.2, send=0.3)
 sfx(whoosh(0.9), cues['intro'] - 0.7, gain=0.6)
 
 eras = cues['eras']
 for i, e in enumerate(eras):
     nxt = eras[i + 1]['start'] if i + 1 < len(eras) else cues['outro']
-    sfx(alert(), e['start'] + 0.05, gain=0.42, send=0.25)
+    sfx(alert(), e['start'] + 0.05, gain=0.22, send=0.25)
     if i > 0:
         sfx(whoosh(0.7), e['start'] - 0.3, gain=0.45)
     # crash
-    crash_section(e['start'], e['low'], 1.0 if e['high'] else 1.15)
-    sfx(downlifter(e['low'] - e['crashFrom']), e['crashFrom'], gain=0.32)
-    sfx(reverse_swell(0.9), e['low'] - 0.9, gain=0.35)
-    sfx(boom(), e['low'], gain=0.95, send=0.5)
-    music(kick(), e['low'], gain=0.8)
+    crash_section(e['start'], e['low'], 0.6)
+    sfx(downlifter(e['low'] - e['crashFrom']), e['crashFrom'], gain=0.1)
+    sfx(reverse_swell(0.9), e['low'] - 0.9, gain=0.15)
+    sfx(boom(), e['low'], gain=0.28, send=0.5)
+    music(kick(), e['low'], gain=0.4)
     if e['high']:
         # short breath at the low, then rally
         music(pad_chord([45, 52, 60], e['rallyFrom'] - e['low'] + 0.2, cutoff=800, att=0.02, rel=0.2), e['low'], gain=0.2, send=0.6)
@@ -273,29 +271,29 @@ for i, e in enumerate(eras):
         rally_section(e['rallyFrom'], e['high'], e['high'])
         sfx(ticks(e['high'] - e['rallyFrom']), e['rallyFrom'], gain=0.55, pan=0.15)
         sfx(riser(e['high'] - e['rallyFrom'], 300, 3000), e['rallyFrom'], gain=0.18, send=0.2)
-        sfx(boom(1.6), e['high'], gain=0.45, send=0.4)
-        music(kick(), e['high'], gain=0.85)
+        sfx(boom(1.6), e['high'], gain=0.15, send=0.4)
+        music(kick(), e['high'], gain=0.5)
         sfx(shimmer(1.8, (76, 81, 85, 88)), e['high'], gain=0.18, send=0.6)
         hold_section(e['high'], nxt, RALLY_PROG[0][1] if i % 2 == 0 else RALLY_PROG[2][1])
-        sfx(stamp(), e['stamp'], gain=0.95, send=0.3)
+        sfx(stamp(), e['stamp'], gain=0.45, send=0.3)
     else:
         # final era: suspense, heartbeat, "???"
         susp = cues['outro'] - e['low']
         music(pad_chord([45, 52, 59, 62, 64], susp + 1.0, cutoff=1500, att=0.4, rel=1.0), e['low'], gain=0.24, send=0.7)
         for k, th in enumerate(grid(e['low'] + 0.5, cues['outro'] + 0.6, 0.85)):
-            sfx(heartbeat(), th, gain=0.7)
+            pass
         sfx(shimmer(susp + 1.5), e['future'], gain=0.22, send=0.8)
-        sfx(riser(susp, 200, 3500), e['low'] + 0.2, gain=0.25, send=0.3)
-        sfx(stamp(), e['stamp'], gain=0.9, send=0.4)
+        sfx(riser(susp, 200, 3500), e['low'] + 0.2, gain=0.08, send=0.3)
+        sfx(stamp(), e['stamp'], gain=0.4, send=0.4)
 
 # outro
 o = cues['outro']
 sfx(whoosh(1.1), o - 0.1, gain=0.5)
-sfx(boom(3.0), o + 30 / 30, gain=0.6, send=0.5)
-music(kick(), o + 30 / 30, gain=0.8)
-sfx(reverse_swell(1.0), o + 62 / 30 - 1.0, gain=0.5)
-sfx(boom(4.0), o + 62 / 30, gain=1.0, send=0.7)
-music(kick(), o + 62 / 30, gain=1.0)
+sfx(boom(3.0), o + 30 / 30, gain=0.15, send=0.5)
+music(kick(), o + 30 / 30, gain=0.35)
+sfx(reverse_swell(1.0), o + 62 / 30 - 1.0, gain=0.25)
+sfx(boom(4.0), o + 62 / 30, gain=0.3, send=0.7)
+music(kick(), o + 62 / 30, gain=0.5)
 music(pad_chord([45, 52, 57, 59, 64, 71], DUR - o - 2, cutoff=2600, att=0.05, rel=2.2), o + 62 / 30, gain=0.3, send=0.8)
 sfx(shimmer(DUR - o - 2.2, (81, 83, 88, 95)), o + 62 / 30, gain=0.25, send=0.8)
 

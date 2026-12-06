@@ -18,7 +18,7 @@ const shakeAt = (frame: number) => {
 	let a = 0;
 	D.eras.forEach((_, i) => {
 		const f = frame - (eraStart(i) + P.crashEnd);
-		if (f >= 0 && f < 18) a = Math.max(a, (1 - f / 18) * 16);
+		if (f >= 0 && f < 18) a = Math.max(a, (1 - f / 18) * 3);
 	});
 	return {x: Math.sin(frame * 2.7) * a, y: Math.cos(frame * 3.3) * a * 0.8};
 };
@@ -30,7 +30,7 @@ const Background: React.FC<{frame: number}> = ({frame}) => {
 	return (
 		<AbsoluteFill>
 			<AbsoluteFill style={{background: `radial-gradient(120% 70% at 50% 62%, ${C.bg1} 0%, ${C.bg0} 70%)`}} />
-			<AbsoluteFill style={{background: `radial-gradient(70% 40% at 50% 70%, ${tint}22 0%, transparent 70%)`}} />
+			<AbsoluteFill style={{background: `radial-gradient(70% 40% at 50% 70%, ${tint}12 0%, transparent 70%)`}} />
 			{/* big faint bitcoin symbol */}
 			<div style={{position: 'absolute', left: 0, right: 0, top: 830, textAlign: 'center', fontFamily: F.sans, fontWeight: 900, fontSize: 900, color: 'rgba(247,147,26,0.035)', transform: `rotate(${-12 + Math.sin(frame / 90) * 3}deg)`}}>
 				₿
@@ -87,7 +87,7 @@ const Headline: React.FC<{frame: number}> = ({frame}) => {
 			}}
 		>
 			<div style={{display: 'flex', gap: 14, alignItems: 'stretch'}}>
-				<div style={{background: C.red, color: '#fff', fontFamily: F.sans, fontWeight: 900, fontSize: 30, padding: '10px 20px', letterSpacing: 3, borderRadius: 8, opacity: 0.75 + 0.25 * Math.sin(frame / 3)}}>
+				<div style={{background: C.red, color: '#fff', fontFamily: F.sans, fontWeight: 900, fontSize: 30, padding: '10px 20px', letterSpacing: 3, borderRadius: 8, opacity: 0.9}}>
 					● BREAKING
 				</div>
 				<div style={{background: 'rgba(255,255,255,0.1)', color: C.text, fontFamily: F.mono, fontWeight: 800, fontSize: 30, padding: '10px 20px', borderRadius: 8}}>{e.years}</div>
@@ -118,9 +118,9 @@ const Headline: React.FC<{frame: number}> = ({frame}) => {
 					<div
 						style={{
 							position: 'absolute', right: 26, bottom: -38,
-							transform: `rotate(-9deg) scale(${1 + (1 - easeOut(ks)) * 2.2})`, opacity: ks,
+							transform: `rotate(-9deg) scale(${0.85 + 0.15 * easeOut(ks)})`, opacity: ks,
 							border: `8px solid ${isLast ? C.gold : C.green}`, color: isLast ? C.gold : C.green, borderRadius: 14,
-							padding: '4px 26px', fontFamily: F.display, fontSize: 92, letterSpacing: 4, background: 'rgba(5,7,11,0.88)',
+							padding: '4px 26px', fontFamily: F.display, fontSize: 72, letterSpacing: 3, background: 'rgba(5,7,11,0.88)',
 							boxShadow: `0 0 50px ${isLast ? C.gold : C.green}66`,
 						}}
 					>
@@ -153,14 +153,14 @@ const Gain: React.FC<{frame: number}> = ({frame}) => {
 	const kc = easeInOut(range(f, P.rallyStart, P.rallyEnd));
 	const vis = clamp01((f - P.rallyStart + 4) / 8) * (1 - range(f, P.era - 16, P.era - 4));
 	if (vis <= 0) return null;
-	const pop = f >= P.rallyEnd ? easeOutBack(clamp01((f - P.rallyEnd) / 10), 3) : 1;
+	const pop = f >= P.rallyEnd ? easeOut(clamp01((f - P.rallyEnd) / 10)) : 1;
 	const big = f >= P.rallyEnd;
 	return (
 		<div style={{position: 'absolute', left: 0, right: 0, top: 1630, textAlign: 'center', opacity: vis}}>
 			<div
 				style={{
 					fontFamily: F.display, fontSize: big ? 150 : 120, lineHeight: 1, color: C.green,
-					transform: `scale(${big ? 0.6 + 0.4 * pop : 1})`, textShadow: `0 0 60px ${C.green}88`,
+					transform: `scale(${big ? 0.9 + 0.1 * pop : 1})`, textShadow: `0 0 30px ${C.green}44`,
 				}}
 			>
 				{fmtPct(g * kc)}
@@ -175,9 +175,9 @@ const Gain: React.FC<{frame: number}> = ({frame}) => {
 /* --------------------------------- intro --------------------------------- */
 const Intro: React.FC<{frame: number}> = ({frame}) => {
 	if (frame > P.intro + 10) return null;
-	const k1 = easeOutBack(clamp01(frame / 16), 2);
+	const k1 = 0.94 + 0.06 * easeOut(clamp01(frame / 20));
 	const out = easeIn(range(frame, P.intro - 26, P.intro + 4));
-	const flick = frame > 34 && frame < 46 && frame % 4 < 2 ? 0.35 : 1;
+	const flick = 1;
 	const [a, b] = D.title.split(' IST ');
 	return (
 		<AbsoluteFill style={{justifyContent: 'center', alignItems: 'center', opacity: 1 - out, transform: `scale(${1 + out * 0.6})`}}>
@@ -185,7 +185,7 @@ const Intro: React.FC<{frame: number}> = ({frame}) => {
 			<div style={{position: 'relative', textAlign: 'center', transform: `scale(${k1})`}}>
 				<div style={{fontFamily: F.display, fontSize: 210, lineHeight: 0.95, color: C.btc, textShadow: `0 0 70px ${C.btc}77`}}>{a}</div>
 				<div style={{fontFamily: F.display, fontSize: 210, lineHeight: 0.95, color: C.text}}>
-					IST <span style={{color: C.red, opacity: flick, textShadow: `0 0 70px ${C.red}`}}>{b}</span>
+					IST <span style={{color: C.red, opacity: flick, textShadow: `0 0 30px ${C.red}55`}}>{b}</span>
 				</div>
 				<div style={{fontFamily: F.sans, fontWeight: 800, fontSize: 40, color: C.dim, marginTop: 34, opacity: clamp01((frame - 20) / 12)}}>{D.subtitle}</div>
 			</div>
@@ -232,8 +232,8 @@ const Flash: React.FC<{frame: number}> = ({frame}) => {
 	});
 	return (
 		<>
-			<AbsoluteFill style={{boxShadow: `inset 0 0 260px ${C.red}`, opacity: red * 0.9}} />
-			<AbsoluteFill style={{boxShadow: `inset 0 0 220px ${C.green}`, opacity: green * 0.6}} />
+			<AbsoluteFill style={{boxShadow: `inset 0 0 260px ${C.red}`, opacity: red * 0.25}} />
+			<AbsoluteFill style={{boxShadow: `inset 0 0 220px ${C.green}`, opacity: green * 0.2}} />
 		</>
 	);
 };

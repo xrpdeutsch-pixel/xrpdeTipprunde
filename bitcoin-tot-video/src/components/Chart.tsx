@@ -161,7 +161,7 @@ export const Chart: React.FC<{frame: number; view: View}> = ({frame, view}) => {
 			<g clipPath="url(#box)">
 				{area ? <path d={area} fill="url(#area)" /> : null}
 				{segs.map((s, i) => (
-					<path key={'g' + i} d={s.d} fill="none" stroke={s.up ? C.green : C.red} strokeWidth={18} opacity={0.45} filter="url(#glow)" strokeLinejoin="round" />
+					<path key={'g' + i} d={s.d} fill="none" stroke={s.up ? C.green : C.red} strokeWidth={14} opacity={0.25} filter="url(#glow)" strokeLinejoin="round" />
 				))}
 				{segs.map((s, i) => (
 					<path key={'l' + i} d={s.d} fill="none" stroke={s.up ? C.green : C.red} strokeWidth={7} strokeLinejoin="round" strokeLinecap="round" />
@@ -186,10 +186,9 @@ export const Chart: React.FC<{frame: number; view: View}> = ({frame, view}) => {
 					<g key={i}>
 						{kLow > 0 && inBox(lx, ly) ? (
 							<>
-								<circle cx={lx} cy={ly} r={16 + 40 * (1 - easeOut(clamp01(kLow * 1.5)))} fill="none" stroke={C.red} strokeWidth={4} opacity={1 - clamp01(kLow * 1.5) + 0.0001} />
+								<circle cx={lx} cy={ly} r={14 + 18 * (1 - easeOut(clamp01(kLow * 1.5)))} fill="none" stroke={C.red} strokeWidth={4} opacity={1 - clamp01(kLow * 1.5) + 0.0001} />
 								<circle cx={lx} cy={ly} r={11} fill={C.red} stroke="#fff" strokeWidth={3} />
-								<Skull x={lx} y={ly + (out ? 48 : 60)} s={easeOutBack(kLow) * (out ? 0.9 : 1.25)} color={C.red} />
-								{!out ? <Label x={lx} y={ly + 92} text={e.low.label} color="#fff" bg={C.redDeep} k={kLow} size={32} /> : null}
+																{!out ? <Label x={lx} y={ly + 4} text={e.low.label} color="#fff" bg={C.redDeep} k={kLow} size={32} /> : null}
 							</>
 						) : null}
 						{kHigh > 0 && e.high && inBox(m.x(e.high.t), m.y(Math.log10(e.high.price))) ? (
@@ -210,7 +209,7 @@ export const Chart: React.FC<{frame: number; view: View}> = ({frame, view}) => {
 					fontFamily={F.display}
 					fontSize={(frame >= os ? 80 : 96) * easeOutBack(clamp01((frame - fStart - 40) / 20))}
 					fill={C.gold}
-					opacity={qPulse}
+					opacity={qPulse * (1 - range(frame, os, os + 20))}
 				>
 					???
 				</text>
