@@ -1,0 +1,53 @@
+{
+  "fps": 30,
+  "duration": 44.333333333333336,
+  "intro": 3.2,
+  "outro": 38.666666666666664,
+  "eras": [
+    {
+      "start": 3.2,
+      "crashFrom": 3.933333333333333,
+      "low": 6,
+      "rallyFrom": 6.4,
+      "high": 8.933333333333334,
+      "stamp": 9.2,
+      "future": null
+    },
+    {
+      "start": 10.4,
+      "crashFrom": 11.133333333333333,
+      "low": 13.2,
+      "rallyFrom": 13.6,
+      "high": 16.133333333333333,
+      "stamp": 16.4,
+      "future": null
+    },
+    {
+      "start": 17.6,
+      "crashFrom": 18.333333333333332,
+      "low": 20.4,
+      "rallyFrom": 20.8,
+      "high": 23.333333333333332,
+      "stamp": 23.6,
+      "future": null
+    },
+    {
+      "start": 24.8,
+      "crashFrom": 25.533333333333335,
+      "low": 27.6,
+      "rallyFrom": 28,
+      "high": 30.533333333333335,
+      "stamp": 30.8,
+      "future": null
+    },
+    {
+      "start": 32,
+      "crashFrom": 32.733333333333334,
+      "low": 34.8,
+      "rallyFrom": 35.2,
+      "high": null,
+      "stamp": 37,
+      "future": 35.333333333333336
+    }
+  ]
+}

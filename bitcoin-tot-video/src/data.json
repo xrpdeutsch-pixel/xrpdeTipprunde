@@ -1,0 +1,93 @@
+{
+  "title": "BITCOIN IST TOT.",
+  "subtitle": "Eine kurze Geschichte der Todesanzeigen",
+  "start": {
+    "t": 2013.92,
+    "price": 1150,
+    "label": ""
+  },
+  "eras": [
+    {
+      "years": "2013–2015",
+      "headline": "China und der Zusammenbruch von Mt. Gox werden Bitcoin/Crypto töten.",
+      "tag": "Mt. Gox",
+      "low": {
+        "t": 2015.04,
+        "price": 152,
+        "label": "152 $"
+      },
+      "high": {
+        "t": 2017.96,
+        "price": 19666,
+        "label": "19.666 $",
+        "year": "2017"
+      }
+    },
+    {
+      "years": "2017–2018",
+      "headline": "Der Blockgrößenstreit, Bitcoin Cash und das Platzen der ICO-Blase werden Bitcoin/Crypto töten.",
+      "tag": "ICO-Blase",
+      "low": {
+        "t": 2018.96,
+        "price": 3122,
+        "label": "3.122 $"
+      },
+      "high": {
+        "t": 2019.49,
+        "price": 13880,
+        "label": "13.880 $",
+        "year": "2019"
+      }
+    },
+    {
+      "years": "2020",
+      "headline": "Corona und der globale Finanzmarktcrash werden Bitcoin/Crypto töten.",
+      "tag": "Corona",
+      "low": {
+        "t": 2020.2,
+        "price": 3850,
+        "label": "3.850 $"
+      },
+      "high": {
+        "t": 2021.86,
+        "price": 69000,
+        "label": "69.000 $",
+        "year": "2021"
+      }
+    },
+    {
+      "years": "2022",
+      "headline": "Terra/LUNA, Celsius, Three Arrows Capital und FTX werden Bitcoin/Crypto töten.",
+      "tag": "FTX",
+      "low": {
+        "t": 2022.88,
+        "price": 15479,
+        "label": "15.479 $"
+      },
+      "high": {
+        "t": 2025.77,
+        "price": 126272,
+        "label": "126.272 $",
+        "year": "2025"
+      }
+    },
+    {
+      "years": "2026",
+      "headline": "KI und ein Quantencomputer, der in der dafür notwendigen Leistungsfähigkeit noch nicht existiert, werden Bitcoin/Krypto töten.",
+      "tag": "KI & Quanten",
+      "low": {
+        "t": 2026.6,
+        "price": 42000,
+        "label": "< 42.000 $ ??"
+      },
+      "high": null
+    }
+  ],
+  "ending": "Und diesmal?",
+  "disclaimer": "Keine Anlageberatung. Kursverlauf zwischen den genannten Werten stilisiert.",
+  "future": {
+    "t": 2027.7,
+    "price": 180000,
+    "label": "???"
+  }
+}
