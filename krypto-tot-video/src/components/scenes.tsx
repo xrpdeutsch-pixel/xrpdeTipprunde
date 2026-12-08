@@ -13,15 +13,17 @@ const Area: React.FC<{children: React.ReactNode; top?: number}> = ({children}) =
 const de = (n: number, d = 0) => n.toLocaleString('de-DE', {minimumFractionDigits: d, maximumFractionDigits: d});
 
 /* 0 ---------------------------------------------------------------- intro */
-export const Intro: React.FC<P> = ({f, dur}) => {
+export const Intro: React.FC<P> = ({f}) => {
 	const k1 = 0.94 + 0.06 * easeOut(clamp01(f / 20));
+	const kt = clamp01((f - 14) / 8);
 	return (
 		<div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column'}}>
 			<div style={{textAlign: 'center', transform: `scale(${k1})`, opacity: clamp01(f / 8)}}>
-				<div style={{fontFamily: F.display, fontSize: 200, lineHeight: 0.95, color: C.text}}>IST</div>
-				<div style={{fontFamily: F.display, fontSize: 230, lineHeight: 0.95, color: C.btc, textShadow: `0 0 50px ${C.btc}55`}}>KRYPTO</div>
-				<div style={{fontFamily: F.display, fontSize: 260, lineHeight: 0.95, color: C.red, textShadow: `0 0 40px ${C.red}55`}}>TOT?</div>
-				<div style={{fontFamily: F.sans, fontWeight: 800, fontSize: 40, color: C.dim, marginTop: 34, opacity: clamp01((f - 18) / 12)}}>Quanten-Panik am Kryptomarkt</div>
+				<div style={{fontFamily: F.display, fontSize: 250, lineHeight: 0.95, color: C.btc, textShadow: `0 0 50px ${C.btc}55`}}>KRYPTO</div>
+				<div style={{fontFamily: F.display, fontSize: 250, lineHeight: 0.95, color: C.text}}>
+					IST <span style={{color: C.red, opacity: kt, textShadow: `0 0 40px ${C.red}55`}}>TOT.</span>
+				</div>
+				<div style={{fontFamily: F.sans, fontWeight: 800, fontSize: 46, color: C.dim, marginTop: 34, opacity: clamp01((f - 34) / 10)}}>Sagen sie. Schon wieder.</div>
 			</div>
 		</div>
 	);
@@ -37,7 +39,7 @@ export const Panic: React.FC<P> = ({f, dur}) => {
 				<Breaking label="BREAKING" right="2. DEZ 2026" />
 			</Pop>
 			<Card style={{marginTop: 18}}>
-				<Words f={f} at={6} text="NSA: Der Umstieg auf quantensichere Verschlüsselung soll schneller gehen." style={{fontFamily: F.sans, fontWeight: 900, fontSize: 56, lineHeight: 1.12, color: C.text}} hi={/quantensichere|schneller/} hiColor={XC.cyan} />
+				<Words f={f} at={6} text="Quantencomputer: NSA drängt auf schnelleren Umstieg auf quantensichere Verschlüsselung." style={{fontFamily: F.sans, fontWeight: 900, fontSize: 56, lineHeight: 1.12, color: C.text}} hi={/Quantencomputer:|quantensichere|schnelleren/} hiColor={XC.cyan} />
 			</Card>
 			<div style={{position: 'relative', height: 640, marginTop: 40}}>
 				{FEARS.map((t, i) => {
@@ -83,7 +85,7 @@ export const NotOnly: React.FC<P> = ({f, dur}) => {
 			</div>
 			<Pop f={f} at={t0 - 10}>
 				<H2 style={{marginTop: 70, textAlign: 'center'}}>
-					Betroffen ist <span style={{color: XC.cyan}}>nicht nur Krypto</span>
+					Bedroht ist <span style={{color: XC.cyan}}>nicht nur Krypto.</span>
 				</H2>
 			</Pop>
 			<div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 22, marginTop: 44}}>
@@ -139,7 +141,7 @@ export const OldNew: React.FC<P> = ({f, dur}) => {
 	return (
 		<Area>
 			<Pop f={f} at={0}>
-				<H2 style={{textAlign: 'center'}}>Alt gegen Neu</H2>
+				<H2 style={{textAlign: 'center'}}>Flicken <span style={{color: C.dim}}>vs.</span> <span style={{color: C.green}}>Upgraden</span></H2>
 			</Pop>
 			<div style={{display: 'flex', gap: 22, marginTop: 40}}>
 				<Col f={f} at={6} title="ALTES FINANZSYSTEM" color={C.red} from="left" items={['Tausende Einzelsysteme', 'Teils jahrzehntealte IT', 'Updates dauern Jahre']} />
@@ -193,7 +195,7 @@ export const Chart: React.FC<P> = ({f, dur}) => {
 				</div>
 			</Pop>
 			<div style={{textAlign: 'center', marginTop: 34}}>
-				<Stamp text="KRYPTO REAGIERT." k={stamp} color={C.green} size={76} rot={-4} />
+				<Stamp text="DER BEWEIS." k={stamp} color={C.green} size={76} rot={-4} />
 			</div>
 			<Small style={{textAlign: 'center', marginTop: 22, fontSize: 22}}>Quelle: GSR Research</Small>
 		</Area>
@@ -238,7 +240,7 @@ export const Harvest: React.FC<P> = ({f, dur}) => {
 				</div>
 			</div>
 			<div style={{display: 'flex', justifyContent: 'center', gap: 18, marginTop: 60, opacity: k3}}>
-				{['Banken', 'Behörden', 'Unternehmen'].map((t, i) => (
+				{['Banken', 'Staaten', 'Konzerne', 'Krypto'].map((t, i) => (
 					<Pop key={t} f={f} at={dur * 0.6 + i * 6}>
 						<Chip bg="rgba(255,255,255,0.08)" style={{fontSize: 34, padding: '14px 26px'}}>{t}</Chip>
 					</Pop>
@@ -271,7 +273,7 @@ export const Flip: React.FC<P> = ({f, dur}) => {
 		<Area>
 			<Pop f={f} at={0}>
 				<H2 style={{textAlign: 'center'}}>
-					Dreht sich <span style={{color: C.gold}}>das Narrativ?</span>
+					<span style={{color: C.gold}}>Die Vision</span>
 				</H2>
 			</Pop>
 			<div style={{position: 'relative', marginTop: 40, height: H_}}>
@@ -298,23 +300,24 @@ export const Flip: React.FC<P> = ({f, dur}) => {
 					<Chip bg={C.red + '22'} color={C.red} style={{fontSize: 30}}>HEUTE: „Quanten töten Krypto“</Chip>
 				</div>
 				<div style={{position: 'absolute', right: 0, top: 470, opacity: kB, transform: `scale(${0.8 + 0.2 * easeOutBack(kB)})`, transformOrigin: 'right'}}>
-					<Chip bg={C.green + '22'} color={C.green} style={{fontSize: 30}}>MORGEN: Post-Quanten-Vorreiter?</Chip>
+					<Chip bg={C.green + '22'} color={C.green} style={{fontSize: 30}}>VISION: sicherster Teil des Finanzsystems</Chip>
 				</div>
 			</div>
-			<Small style={{textAlign: 'center', marginTop: 24, fontSize: 22}}>Symbolische Darstellung · keine Kursdaten</Small>
+			<Small style={{textAlign: 'center', marginTop: 24, fontSize: 22}}>Symbolische Darstellung · keine Kursdaten · keine Prognose</Small>
 		</Area>
 	);
 };
 
 /* 9 ---------------------------------------------------------------- narrative */
 export const Narrative: React.FC<P> = ({f, dur}) => {
-	const st = clamp01((f - dur * 0.55) / 9);
+	const k2 = clamp01((f - dur * 0.45) / 10);
 	return (
-		<Area top={380}>
-			<div style={{textAlign: 'center', fontFamily: F.display, fontSize: 420, lineHeight: 1, color: C.gold, opacity: 0.9 * clamp01(f / 10), transform: `rotate(${Math.sin(f / 20) * 4}deg) scale(${0.9 + 0.1 * easeOutBack(clamp01(f / 16))})`, textShadow: `0 0 80px ${C.gold}55`}}>?</div>
-			<Words f={f} at={8} text="Quantensicherheit – das große Thema des nächsten Bullruns?" style={{textAlign: 'center', fontFamily: F.sans, fontWeight: 900, fontSize: 62, lineHeight: 1.12, color: C.text, marginTop: 20}} hi={/Bullruns\?/} hiColor={C.green} />
-			<div style={{textAlign: 'center', marginTop: 60}}>
-				<Stamp text="NIEMAND WEISS ES." k={st} color={C.gold} size={80} rot={-5} />
+		<Area>
+			<Words f={f} at={4} text="Das Narrativ des nächsten Bullruns?" style={{textAlign: 'center', fontFamily: F.sans, fontWeight: 900, fontSize: 64, lineHeight: 1.12, color: C.text}} />
+			<div style={{textAlign: 'center', marginTop: 70, opacity: k2, transform: `scale(${0.8 + 0.2 * easeOutBack(k2, 2)})`}}>
+				<div style={{fontFamily: F.display, fontSize: 190, lineHeight: 0.95, color: C.green, textShadow: `0 0 70px ${C.green}66`}}>
+					QUANTEN-<br />SICHERHEIT
+				</div>
 			</div>
 		</Area>
 	);
@@ -335,7 +338,7 @@ export const History: React.FC<P> = ({f, dur}) => {
 			<Pop f={f} at={0}>
 				<H2 style={{textAlign: 'center'}}>
 					Schon oft<br />
-					<span style={{color: C.red}}>für tot erklärt</span>
+					<span style={{color: C.red}}>beerdigt.</span>
 				</H2>
 			</Pop>
 			<div style={{marginTop: 50, display: 'flex', flexDirection: 'column', gap: 16}}>
@@ -366,28 +369,25 @@ export const History: React.FC<P> = ({f, dur}) => {
 };
 
 /* 11 ---------------------------------------------------------------- outro */
-export const Outro: React.FC<P> = ({f, dur}) => {
-	const strike = clamp01((f - 34) / 10);
+export const Outro: React.FC<P> = ({f}) => {
+	const kn = clamp01((f - 14) / 8);
 	const k2 = clamp01((f - 48) / 14);
 	const k3 = clamp01((f - 90) / 16);
 	return (
 		<div style={{position: 'absolute', inset: 0}}>
-			<div style={{position: 'absolute', left: 0, right: 0, top: 470, textAlign: 'center'}}>
-				<div style={{fontFamily: F.display, fontSize: 170, lineHeight: 1, color: C.text, opacity: clamp01(f / 10)}}>
-					IST <span style={{color: C.btc}}>KRYPTO</span>
+			<div style={{position: 'absolute', left: 0, right: 0, top: 420, textAlign: 'center'}}>
+				<div style={{fontFamily: F.display, fontSize: 190, lineHeight: 0.95, color: C.text, opacity: clamp01(f / 10)}}>
+					<span style={{color: C.btc}}>KRYPTO</span>
 					<br />
-					<span style={{position: 'relative', color: C.red, opacity: 1 - strike * 0.5}}>
-						TOT?
-						<span style={{position: 'absolute', left: -10, top: '52%', height: 14, width: `${strike * 110}%`, background: C.red, borderRadius: 7, transform: 'rotate(-6deg)'}} />
-					</span>
+					IST <span style={{color: C.green, opacity: kn, display: 'inline-block', transform: `scale(${0.8 + 0.2 * easeOutBack(kn, 2)})`}}>NICHT</span> TOT.
 				</div>
-				<div style={{fontFamily: F.display, fontSize: 132, lineHeight: 1.05, color: C.gold, marginTop: 80, opacity: k2, transform: `scale(${0.9 + 0.1 * easeOutBack(k2)})`, textShadow: `0 0 60px ${C.gold}55`, padding: '0 40px'}}>
-					ODER BEGINNT DAS NÄCHSTE KAPITEL?
+				<div style={{fontFamily: F.display, fontSize: 120, lineHeight: 1.05, color: C.gold, marginTop: 80, opacity: k2, transform: `scale(${0.9 + 0.1 * easeOutBack(k2)})`, textShadow: `0 0 60px ${C.gold}55`, padding: '0 40px'}}>
+					ES WIRD GERADE QUANTENSICHER.
 				</div>
 			</div>
 			<div style={{position: 'absolute', left: 60, right: 60, bottom: 110, textAlign: 'center', opacity: k3}}>
-				<Small style={{fontSize: 26}}>Keine Anlageberatung. Keine Kursprognose.</Small>
-				<Small style={{fontSize: 20, marginTop: 8}}>Quellen: GSR Research · NSA-Hinweis 2.12.2026 (laut The Block)</Small>
+				<Small style={{fontSize: 26}}>Meinung, keine Anlageberatung. Keine Kursprognose.</Small>
+				<Small style={{fontSize: 20, marginTop: 8}}>Quellen: GSR Research · NSA-Hinweis 2.12.2026 (laut The Block) · Zero Hash (Goldman Sachs Fin. Services Conf.)</Small>
 			</div>
 		</div>
 	);

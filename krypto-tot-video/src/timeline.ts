@@ -17,14 +17,14 @@ export type Mood = 'tension' | 'explain' | 'build' | 'question' | 'finale';
 export const SCENES: {id: string; min: number; mood: Mood}[] = [
 	{id: 'intro', min: 3.4, mood: 'tension'},
 	{id: 'panic', min: 8.5, mood: 'tension'},
-	{id: 'notOnly', min: 11, mood: 'explain'},
-	{id: 'harvest', min: 10, mood: 'explain'},
-	{id: 'oldNew', min: 11, mood: 'explain'},
+	{id: 'notOnly', min: 10, mood: 'explain'},
+	{id: 'harvest', min: 7, mood: 'explain'},
+	{id: 'oldNew', min: 10, mood: 'explain'},
 	{id: 'chart', min: 8, mood: 'build'},
 	{id: 'flip', min: 8.5, mood: 'build'},
-	{id: 'narrative', min: 6, mood: 'question'},
+	{id: 'narrative', min: 5.5, mood: 'question'},
 	{id: 'history', min: 7.5, mood: 'question'},
-	{id: 'outro', min: 8, mood: 'finale'},
+	{id: 'outro', min: 7, mood: 'finale'},
 ];
 
 /* voice-over parts: VO.parts[id] = [srcStart, srcEnd] seconds in the ElevenLabs file */
