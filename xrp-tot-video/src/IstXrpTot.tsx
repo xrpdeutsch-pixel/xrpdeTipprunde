@@ -1,6 +1,8 @@
 import React from 'react';
 import {AbsoluteFill, Audio, staticFile, useCurrentFrame} from 'remotion';
 import {SCENE_COMPONENTS} from './components/scenes';
+// scene animations were timed for the voice at 1.12x; voice now plays at natural speed
+const ANIM_STRETCH = 1.12;
 import {Grain, Vignette} from './components/ui';
 import {C, F, XC} from './theme';
 import {DURATION, SCENE_T, clamp01, easeIn, easeOut, easeOutBack, range, sceneAt, type Mood} from './timeline';
@@ -70,7 +72,7 @@ const Scenes: React.FC<{frame: number}> = ({frame}) => (
 			if (f < 0) return null;
 			return (
 				<AbsoluteFill key={s.id} style={{transform: `translateX(${(1 - kin) * 1100 - kout * 1100}px) rotate(${(1 - kin) * 3}deg)`, opacity: isFirst ? 1 - range(f, s.dur - 12, s.dur) : 1}}>
-					<C_ f={f} dur={s.dur} />
+					<C_ f={f / ANIM_STRETCH} dur={s.dur / ANIM_STRETCH} />
 				</AbsoluteFill>
 			);
 		})}

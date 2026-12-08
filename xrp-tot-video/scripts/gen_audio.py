@@ -242,6 +242,7 @@ def finale(t0, t1):
     music(pad_chord([45, 52, 57, 59, 64, 71], d, cutoff=2600, att=0.05, rel=2.2), t0 + 1.6, gain=0.28, send=0.8)
     sfx(shimmer(d - 1.6, (81, 83, 88, 95)), t0 + 1.6, gain=0.2, send=0.8)
 
+ST = 1.12  # SFX cues were timed for 1.12x voice
 FN = {'tension': tension, 'explain': explain, 'build': build_, 'question': question, 'finale': finale}
 SC = cues['scenes']
 for i, s in enumerate(SC):
@@ -255,30 +256,30 @@ for i, s in enumerate(SC):
     if sid in ('panic', 'bny'):
         sfx(alert(), t0 + 0.05, gain=0.2, send=0.25)
     if sid == 'notOnly':
-        sfx(stamp(), t0 + 18 / 30, gain=0.35, send=0.3)
+        sfx(stamp(), t0 + 18 * ST / 30, gain=0.35, send=0.3)
     if sid == 'chart':
-        sfx(ticks(1.1, 12, 30, 84, 96), t0 + 8 / 30, gain=0.4)
-        sfx(stamp(), t0 + 252 / 30, gain=0.4, send=0.3)
+        sfx(ticks(1.1, 12, 30, 84, 96), t0 + 8 * ST / 30, gain=0.4)
+        sfx(stamp(), t0 + 252 * ST / 30, gain=0.4, send=0.3)
     if sid == 'empire':
         for at in (88, 100, 114, 140, 160): sfx(stamp(), t0 + at / 30 + 0.15, gain=0.18)
     if sid == 'budget':
-        sfx(riser(60 / 30, 200, 1500), t0 + 155 / 30, gain=0.1)
-        sfx(stamp(), t0 + 215 / 30, gain=0.35, send=0.3)
+        sfx(riser(60 / 30, 200, 1500), t0 + 155 * ST / 30, gain=0.1)
+        sfx(stamp(), t0 + 215 * ST / 30, gain=0.35, send=0.3)
     if sid == 'bridge':
-        sfx(stamp(), t0 + 84 / 30, gain=0.35, send=0.4)
+        sfx(stamp(), t0 + 84 * ST / 30, gain=0.35, send=0.4)
     if sid == 'volume':
-        sfx(ticks(1.3, 10, 34, 84, 100), t0 + 28 / 30, gain=0.45)
-        sfx(boom(1.6), t0 + 70 / 30, gain=0.15, send=0.4)
-        sfx(stamp(), t0 + 255 / 30, gain=0.35, send=0.3)
+        sfx(ticks(1.3, 10, 34, 84, 100), t0 + 28 * ST / 30, gain=0.45)
+        sfx(boom(1.6), t0 + 70 * ST / 30, gain=0.15, send=0.4)
+        sfx(stamp(), t0 + 255 * ST / 30, gain=0.35, send=0.3)
     if sid == 'xrpUse':
-        sfx(stamp(), t0 + 270 / 30, gain=0.3, send=0.3)
+        sfx(stamp(), t0 + 270 * ST / 30, gain=0.3, send=0.3)
     if sid == 'narrative':
         sfx(stamp(), t0 + s['dur'] * 0.55, gain=0.4, send=0.4)
     if sid == 'outro':
-        sfx(stamp(), t0 + 20 / 30, gain=0.3)
-        sfx(reverse_swell(1.0), t0 + 62 / 30 - 1.0, gain=0.25)
-        sfx(boom(4.0), t0 + 62 / 30, gain=0.3, send=0.7)
-        music(kick(), t0 + 62 / 30, gain=0.5)
+        sfx(stamp(), t0 + 20 * ST / 30, gain=0.3)
+        sfx(reverse_swell(1.0), t0 + 62 * ST / 30 - 1.0, gain=0.25)
+        sfx(boom(4.0), t0 + 62 * ST / 30, gain=0.3, send=0.7)
+        music(kick(), t0 + 62 * ST / 30, gain=0.5)
 
 # ------------------------------------------------------------------ mix
 def reverb(x, secs=2.6):
