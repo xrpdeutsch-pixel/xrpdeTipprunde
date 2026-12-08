@@ -309,25 +309,26 @@ def rms_db(x, gate=-50):
     return 10 * np.log10(np.mean(10 ** (db / 10))) if len(db) else -99
 
 has_vo = np.any(VO)
+# Fixed loudness targets (same with or without voice):
+#   voice -16 dB RMS, music/fx bed -30 dB RMS (14 dB under the voice), extra -6 dB ducking while speaking
+VOICE_DB, BED_DB, DUCK_DB = -16, -30, -6
+bed *= 10 ** ((BED_DB - rms_db(bed.mean(0))) / 20)
 if has_vo:
-    VO *= 10 ** ((-17 - rms_db(VO)) / 20)          # voice level
-    bed *= 10 ** ((-23 - rms_db(bed.mean(0))) / 20)  # music+fx bed 6 dB under the voice overall
-    # sidechain ducking: a further -7 dB while speaking, smooth attack/release
+    VO *= 10 ** ((VOICE_DB - rms_db(VO)) / 20)
     lvl = np.abs(VO)
     w = int(0.05 * SR); lvl = np.convolve(lvl, np.ones(w) / w, 'same')
     act = (lvl > 10 ** (-42 / 20)).astype(float)
-    hold = int(0.35 * SR); act = np.convolve(act, np.ones(hold), 'same') > 0
-    act = act.astype(float)
+    hold = int(0.35 * SR); act = (np.convolve(act, np.ones(hold), 'same') > 0).astype(float)
     sm = int(0.25 * SR); act = np.convolve(act, np.ones(sm) / sm, 'same')
-    duck = 1 - (1 - 10 ** (-7 / 20)) * act
-    bed *= duck
+    bed *= 1 - (1 - 10 ** (DUCK_DB / 20)) * act
     VO = hp(VO, 80)
 
 mix = bed + VO[None, :]
 fade = np.ones(N); fl = int(0.6 * SR); fade[-fl:] = np.linspace(1, 0, fl)
 mix *= fade
-pk = np.max(np.abs(mix))
-mix = np.tanh(mix / pk * 1.2) / np.tanh(1.2) * 0.89
+# peak safety only (never turns the mix up)
+lim = 10 ** (-1 / 20)
+mix = np.where(np.abs(mix) > lim * 0.8, np.sign(mix) * (lim * 0.8 + (lim * 0.2) * np.tanh((np.abs(mix) - lim * 0.8) / (lim * 0.2))), mix)
 os.makedirs(os.path.join(ROOT, 'public', 'audio'), exist_ok=True)
 wavfile.write(os.path.join(ROOT, 'public', 'audio', 'soundtrack.wav'), SR, (mix.T * 32767).astype(np.int16))
 print('ok', round(DUR, 2), 's, voice:', bool(has_vo))

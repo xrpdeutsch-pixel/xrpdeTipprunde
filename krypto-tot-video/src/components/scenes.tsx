@@ -15,7 +15,7 @@ const de = (n: number, d = 0) => n.toLocaleString('de-DE', {minimumFractionDigit
 /* 0 ---------------------------------------------------------------- intro */
 export const Intro: React.FC<P> = ({f}) => {
 	const k1 = 0.94 + 0.06 * easeOut(clamp01(f / 20));
-	const kt = clamp01((f - 14) / 8);
+	const kt = clamp01((f - 30) / 8);
 	return (
 		<div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column'}}>
 			<div style={{textAlign: 'center', transform: `scale(${k1})`, opacity: clamp01(f / 8)}}>
@@ -23,7 +23,7 @@ export const Intro: React.FC<P> = ({f}) => {
 				<div style={{fontFamily: F.display, fontSize: 250, lineHeight: 0.95, color: C.text}}>
 					IST <span style={{color: C.red, opacity: kt, textShadow: `0 0 40px ${C.red}55`}}>TOT.</span>
 				</div>
-				<div style={{fontFamily: F.sans, fontWeight: 800, fontSize: 46, color: C.dim, marginTop: 34, opacity: clamp01((f - 34) / 10)}}>Sagen sie. Schon wieder.</div>
+				<div style={{fontFamily: F.sans, fontWeight: 800, fontSize: 46, color: C.dim, marginTop: 34, opacity: clamp01((f - 58) / 10)}}>Sagen sie. Schon wieder.</div>
 			</div>
 		</div>
 	);
@@ -32,7 +32,7 @@ export const Intro: React.FC<P> = ({f}) => {
 /* 1 ---------------------------------------------------------------- panic */
 const FEARS = ['Knacken Quantencomputer Krypto?', 'Ist Krypto am Ende?', 'Alles verkaufen?', 'Sind meine Coins sicher?'];
 export const Panic: React.FC<P> = ({f, dur}) => {
-	const meter = easeInOut(range(f, dur * 0.45, dur * 0.9));
+	const meter = easeInOut(range(f, 175, 250));
 	return (
 		<Area>
 			<Pop f={f} at={0}>
@@ -43,7 +43,7 @@ export const Panic: React.FC<P> = ({f, dur}) => {
 			</Card>
 			<div style={{position: 'relative', height: 640, marginTop: 40}}>
 				{FEARS.map((t, i) => {
-					const at = dur * 0.32 + i * 14;
+					const at = 150 + i * 14;
 					const k = clamp01((f - at) / 10);
 					const x = [30, 290, 60, 330][i];
 					const y = [20, 170, 330, 470][i];
@@ -57,7 +57,7 @@ export const Panic: React.FC<P> = ({f, dur}) => {
 					);
 				})}
 			</div>
-			<div style={{marginTop: 10, opacity: clamp01((f - dur * 0.45) / 10)}}>
+			<div style={{marginTop: 10, opacity: clamp01((f - 170) / 10)}}>
 				<div style={{display: 'flex', justifyContent: 'space-between', fontFamily: F.mono, fontWeight: 800, fontSize: 28, color: C.dim}}>
 					<span>STIMMUNG</span>
 					<span style={{color: C.red}}>PANIK</span>
@@ -73,7 +73,7 @@ export const Panic: React.FC<P> = ({f, dur}) => {
 /* 2 ---------------------------------------------------------------- not only crypto */
 const TILES = ['Banken', 'Kreditkarten', 'Online-Banking', 'E-Mail & Chats', 'Staaten & Behörden', 'Krypto'];
 export const NotOnly: React.FC<P> = ({f, dur}) => {
-	const s1 = clamp01((f - 18) / 9);
+	const s1 = clamp01((f - (dur - 112)) / 9);
 	const t0 = dur * 0.3;
 	return (
 		<Area>
@@ -134,7 +134,7 @@ const Col: React.FC<{f: number; at: number; title: string; color: string; items:
 	</Pop>
 );
 export const OldNew: React.FC<P> = ({f, dur}) => {
-	const qAt = dur * 0.55;
+	const qAt = 80;
 	const ring = easeInOut(range(f, qAt + 8, qAt + 50));
 	const R = 70;
 	const circ = 2 * Math.PI * R;
@@ -145,7 +145,7 @@ export const OldNew: React.FC<P> = ({f, dur}) => {
 			</Pop>
 			<div style={{display: 'flex', gap: 22, marginTop: 40}}>
 				<Col f={f} at={6} title="ALTES FINANZSYSTEM" color={C.red} from="left" items={['Tausende Einzelsysteme', 'Teils jahrzehntealte IT', 'Updates dauern Jahre']} />
-				<Col f={f} at={30} title="BLOCKCHAIN" color={C.green} from="right" items={['Ein gemeinsames Netzwerk', 'Offener, prüfbarer Code', 'Ein Upgrade für alle']} />
+				<Col f={f} at={185} title="BLOCKCHAIN" color={C.green} from="right" items={['Ein gemeinsames Netzwerk', 'Offener, prüfbarer Code', 'Ein Upgrade für alle']} />
 			</div>
 			<Pop f={f} at={qAt}>
 				<Card style={{marginTop: 34, display: 'flex', alignItems: 'center', gap: 28}} glow={C.gold}>
@@ -176,7 +176,7 @@ export const Chart: React.FC<P> = ({f, dur}) => {
 	const pan = easeInOut(range(f, 20, dur));
 	const tx = (IW - IW * sc) * 0.15;
 	const ty = (boxH - IH * sc) * pan;
-	const stamp = clamp01((f - dur * 0.55) / 9);
+	const stamp = clamp01((f - 16) / 9);
 	return (
 		<Area>
 			<div style={{display: 'flex', alignItems: 'baseline', gap: 22, justifyContent: 'center'}}>
@@ -268,7 +268,7 @@ export const Flip: React.FC<P> = ({f, dur}) => {
 	const path = (a: number, b: number) => pts.slice(a, b + 1).map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ',' + p[1].toFixed(1)).join('');
 	const head = pts[Math.max(0, upto)];
 	const kA = clamp01((f - 12) / 12);
-	const kB = clamp01((f - dur * 0.7) / 12);
+	const kB = clamp01((f - 148) / 12);
 	return (
 		<Area>
 			<Pop f={f} at={0}>
@@ -310,7 +310,7 @@ export const Flip: React.FC<P> = ({f, dur}) => {
 
 /* 9 ---------------------------------------------------------------- narrative */
 export const Narrative: React.FC<P> = ({f, dur}) => {
-	const k2 = clamp01((f - dur * 0.45) / 10);
+	const k2 = clamp01((f - (dur - 62)) / 10);
 	return (
 		<Area>
 			<Words f={f} at={4} text="Das Narrativ des nächsten Bullruns?" style={{textAlign: 'center', fontFamily: F.sans, fontWeight: 900, fontSize: 64, lineHeight: 1.12, color: C.text}} />
@@ -331,8 +331,8 @@ const DEATHS: [string, string][] = [
 	['2022', 'FTX'],
 ];
 export const History: React.FC<P> = ({f, dur}) => {
-	const step = (dur * 0.55) / DEATHS.length;
-	const kq = clamp01((f - 14 - DEATHS.length * step) / 12);
+	const AT = [74, 128, 172, 202];
+	const kq = clamp01((f - 228) / 12);
 	return (
 		<Area>
 			<Pop f={f} at={0}>
@@ -343,8 +343,8 @@ export const History: React.FC<P> = ({f, dur}) => {
 			</Pop>
 			<div style={{marginTop: 50, display: 'flex', flexDirection: 'column', gap: 16}}>
 				{DEATHS.map(([y, t], i) => {
-					const at = 14 + i * step;
-					const st = clamp01((f - at - 10) / 8);
+					const at = AT[i];
+					const st = clamp01((f - at - 12) / 8);
 					return (
 						<Pop key={i} f={f} at={at} from={i % 2 ? 'right' : 'left'}>
 							<div style={{position: 'relative', display: 'flex', alignItems: 'center', gap: 20, background: 'rgba(255,255,255,0.05)', border: '2px solid rgba(255,255,255,0.1)', borderRadius: 16, padding: '22px 26px'}}>
@@ -371,7 +371,7 @@ export const History: React.FC<P> = ({f, dur}) => {
 /* 11 ---------------------------------------------------------------- outro */
 export const Outro: React.FC<P> = ({f}) => {
 	const kn = clamp01((f - 14) / 8);
-	const k2 = clamp01((f - 48) / 14);
+	const k2 = clamp01((f - 58) / 14);
 	const k3 = clamp01((f - 90) / 16);
 	return (
 		<div style={{position: 'absolute', inset: 0}}>
