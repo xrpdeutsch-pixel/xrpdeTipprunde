@@ -30,8 +30,8 @@ export const SCENES: {id: string; min: number; mood: Mood}[] = [
 
 /* voice-over parts: VO.parts[id] = [srcStart, srcEnd] seconds in the ElevenLabs file */
 export const VO_PARTS = VO.parts as unknown as Record<string, [number, number]>;
-export const VO_LEAD = 8; // frames after scene start
-const PAD = 22; // frames after the voice ends before the next scene
+export const VO_LEAD = 4; // frames after scene start
+const PAD = 14; // frames after the voice ends before the next scene
 
 export const SCENE_T = (() => {
 	let at = 0;

@@ -258,23 +258,27 @@ for i, s in enumerate(SC):
         sfx(stamp(), t0 + 18 / 30, gain=0.35, send=0.3)
     if sid == 'chart':
         sfx(ticks(1.1, 12, 30, 84, 96), t0 + 8 / 30, gain=0.4)
-        sfx(stamp(), t0 + s['dur'] * 0.72, gain=0.4, send=0.3)
+        sfx(stamp(), t0 + 230 / 30, gain=0.4, send=0.3)
     if sid == 'empire':
-        for k in range(5): sfx(stamp(), t0 + (14 + k * 34) / 30 + 0.15, gain=0.18)
+        for at in (86, 114, 146, 168): sfx(stamp(), t0 + at / 30 + 0.15, gain=0.18)
     if sid == 'budget':
-        sfx(riser(s['dur'] * 0.35, 200, 1500), t0 + s['dur'] * 0.35, gain=0.12)
+        sfx(riser(110 / 30, 200, 1500), t0 + 90 / 30, gain=0.1)
+        sfx(stamp(), t0 + 280 / 30, gain=0.35, send=0.3)
     if sid == 'bridge':
-        sfx(stamp(), t0 + s['dur'] * 0.6, gain=0.35, send=0.4)
+        sfx(stamp(), t0 + 80 / 30, gain=0.35, send=0.4)
     if sid == 'volume':
         sfx(ticks(1.3, 10, 34, 84, 100), t0 + 10 / 30, gain=0.45)
         sfx(boom(1.6), t0 + 50 / 30, gain=0.15, send=0.4)
+        sfx(stamp(), t0 + 245 / 30, gain=0.35, send=0.3)
+    if sid == 'xrpUse':
+        sfx(stamp(), t0 + 270 / 30, gain=0.3, send=0.3)
     if sid == 'narrative':
         sfx(stamp(), t0 + s['dur'] * 0.55, gain=0.4, send=0.4)
     if sid == 'outro':
-        sfx(stamp(), t0 + 34 / 30, gain=0.3)
-        sfx(reverse_swell(1.0), t0 + 48 / 30 - 1.0, gain=0.25)
-        sfx(boom(4.0), t0 + 48 / 30, gain=0.3, send=0.7)
-        music(kick(), t0 + 48 / 30, gain=0.5)
+        sfx(stamp(), t0 + 20 / 30, gain=0.3)
+        sfx(reverse_swell(1.0), t0 + 62 / 30 - 1.0, gain=0.25)
+        sfx(boom(4.0), t0 + 62 / 30, gain=0.3, send=0.7)
+        music(kick(), t0 + 62 / 30, gain=0.5)
 
 # ------------------------------------------------------------------ mix
 def reverb(x, secs=2.6):
