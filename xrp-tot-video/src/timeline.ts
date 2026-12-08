@@ -15,17 +15,17 @@ export const easeOutBack = (t: number, s = 1.7) => 1 + (s + 1) * Math.pow(t - 1,
 /* Scenes in order. min = minimum length in seconds (used until the voice-over is placed). */
 export type Mood = 'tension' | 'explain' | 'build' | 'question' | 'finale';
 export const SCENES: {id: string; min: number; mood: Mood}[] = [
-	{id: 'intro', min: 3.6, mood: 'tension'},
-	{id: 'bny', min: 7.5, mood: 'build'},
-	{id: 'clock', min: 11, mood: 'build'},
-	{id: 'chart', min: 8.5, mood: 'explain'},
-	{id: 'status', min: 5.5, mood: 'explain'},
+	{id: 'intro', min: 3.4, mood: 'tension'},
+	{id: 'panic', min: 7, mood: 'tension'},
+	{id: 'chart', min: 9, mood: 'explain'},
+	{id: 'status', min: 7, mood: 'explain'},
 	{id: 'budget', min: 10, mood: 'explain'},
-	{id: 'empire', min: 9, mood: 'build'},
-	{id: 'volume', min: 8, mood: 'build'},
-	{id: 'xrpUse', min: 8.5, mood: 'build'},
-	{id: 'bridge', min: 4.5, mood: 'question'},
-	{id: 'outro', min: 7.5, mood: 'finale'},
+	{id: 'bny', min: 9, mood: 'build'},
+	{id: 'clock', min: 8.5, mood: 'build'},
+	{id: 'empire', min: 12, mood: 'build'},
+	{id: 'volume', min: 10, mood: 'build'},
+	{id: 'bridge', min: 5, mood: 'question'},
+	{id: 'outro', min: 7, mood: 'finale'},
 ];
 
 /* voice-over parts: VO.parts[id] = [srcStart, srcEnd] seconds in the ElevenLabs file */

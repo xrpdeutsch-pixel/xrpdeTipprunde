@@ -258,18 +258,18 @@ for i, s in enumerate(SC):
         sfx(stamp(), t0 + 18 / 30, gain=0.35, send=0.3)
     if sid == 'chart':
         sfx(ticks(1.1, 12, 30, 84, 96), t0 + 8 / 30, gain=0.4)
-        sfx(stamp(), t0 + 230 / 30, gain=0.4, send=0.3)
+        sfx(stamp(), t0 + 252 / 30, gain=0.4, send=0.3)
     if sid == 'empire':
-        for at in (86, 114, 146, 168): sfx(stamp(), t0 + at / 30 + 0.15, gain=0.18)
+        for at in (88, 100, 114, 140, 160): sfx(stamp(), t0 + at / 30 + 0.15, gain=0.18)
     if sid == 'budget':
-        sfx(riser(110 / 30, 200, 1500), t0 + 90 / 30, gain=0.1)
-        sfx(stamp(), t0 + 280 / 30, gain=0.35, send=0.3)
+        sfx(riser(60 / 30, 200, 1500), t0 + 155 / 30, gain=0.1)
+        sfx(stamp(), t0 + 215 / 30, gain=0.35, send=0.3)
     if sid == 'bridge':
-        sfx(stamp(), t0 + 80 / 30, gain=0.35, send=0.4)
+        sfx(stamp(), t0 + 84 / 30, gain=0.35, send=0.4)
     if sid == 'volume':
-        sfx(ticks(1.3, 10, 34, 84, 100), t0 + 10 / 30, gain=0.45)
-        sfx(boom(1.6), t0 + 50 / 30, gain=0.15, send=0.4)
-        sfx(stamp(), t0 + 245 / 30, gain=0.35, send=0.3)
+        sfx(ticks(1.3, 10, 34, 84, 100), t0 + 28 / 30, gain=0.45)
+        sfx(boom(1.6), t0 + 70 / 30, gain=0.15, send=0.4)
+        sfx(stamp(), t0 + 255 / 30, gain=0.35, send=0.3)
     if sid == 'xrpUse':
         sfx(stamp(), t0 + 270 / 30, gain=0.3, send=0.3)
     if sid == 'narrative':
