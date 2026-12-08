@@ -12,12 +12,12 @@ const Area: React.FC<{children: React.ReactNode; top?: number}> = ({children}) =
 );
 const de = (n: number, d = 0) => n.toLocaleString('de-DE', {minimumFractionDigits: d, maximumFractionDigits: d});
 
-const Point: React.FC<{f: number; n: string; label: string; color?: string}> = ({f, n, label, color = XC.cyan}) => {
+const Point: React.FC<{f: number; n?: string; label: string; color?: string}> = ({f, n, label, color = XC.cyan}) => {
 	const k = clamp01(f / 12);
 	return (
 		<div style={{display: 'flex', justifyContent: 'center', marginBottom: 30, opacity: k, transform: `translateY(${(1 - easeOut(k)) * -20}px)`}}>
 			<div style={{display: 'flex', alignItems: 'center', gap: 14, border: `2px solid ${color}88`, borderRadius: 40, padding: '8px 26px 8px 10px', background: color + '14'}}>
-				<div style={{width: 48, height: 48, borderRadius: 24, background: color, color: C.bg0, fontFamily: F.display, fontSize: 30, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>{n}</div>
+				<div style={{width: 20, height: 20, borderRadius: 10, background: color, marginLeft: 12, boxShadow: `0 0 16px ${color}`}} />
 				<div style={{fontFamily: F.sans, fontWeight: 900, fontSize: 32, color, letterSpacing: 2}}>{label}</div>
 			</div>
 		</div>
@@ -33,9 +33,9 @@ export const Intro: React.FC<P> = ({f}) => {
 			<div style={{textAlign: 'center', transform: `scale(${k1})`, opacity: clamp01(f / 8)}}>
 				<div style={{fontFamily: F.display, fontSize: 300, lineHeight: 0.95, color: XC.cyan, textShadow: `0 0 50px ${XC.cyan}55`}}>XRP</div>
 				<div style={{fontFamily: F.display, fontSize: 250, lineHeight: 0.95, color: C.text}}>
-					IST <span style={{color: C.red, opacity: kt, textShadow: `0 0 40px ${C.red}55`}}>TOT.</span>
+					IST <span style={{color: C.red, opacity: kt, textShadow: `0 0 40px ${C.red}55`}}>TOT?</span>
 				</div>
-				<div style={{fontFamily: F.sans, fontWeight: 800, fontSize: 46, color: C.dim, marginTop: 34, opacity: clamp01((f - 50) / 10)}}>Sagen sie. Schon wieder.</div>
+				<div style={{fontFamily: F.sans, fontWeight: 800, fontSize: 46, color: C.dim, marginTop: 34, opacity: clamp01((f - 44) / 10), padding: '0 60px', lineHeight: 1.25}}>Die älteste Bank der USA <span style={{color: C.gold}}>sieht das anders.</span></div>
 			</div>
 		</div>
 	);
@@ -105,7 +105,7 @@ export const Chart: React.FC<P> = ({f, dur}) => {
 	const ty = Math.max(boxH - IH * sc, Math.min(0, boxH / 2 - fy * IH * sc));
 	return (
 		<Area>
-			<Point f={f} n="1" label="SICHERHEIT" />
+			<Point f={f} label="QUANTEN-SICHERHEIT" />
 			<div style={{display: 'flex', alignItems: 'baseline', gap: 22, justifyContent: 'center'}}>
 				<div style={{fontFamily: F.display, fontSize: 150, color: XC.cyan, lineHeight: 1, textShadow: `0 0 40px ${XC.cyan}55`}}>{n}</div>
 				<div style={{fontFamily: F.sans, fontWeight: 900, fontSize: 52, color: C.text, lineHeight: 1.05}}>
@@ -170,7 +170,6 @@ export const Status: React.FC<P> = ({f, dur}) => (
 /* 6 ---------------------------------------------------------------- Ripple empire */
 const DEALS: {y: string; name: string; what: string; price: number | null}[] = [
 	{y: '2023', name: 'Metaco', what: 'Verwahrung', price: 0.25},
-	{y: '2024', name: 'Standard Custody', what: 'Verwahrung & Lizenz', price: null},
 	{y: '2025', name: 'Hidden Road', what: 'Prime Brokerage', price: 1.25},
 	{y: '2025', name: 'Rail', what: 'Zahlungen', price: 0.2},
 	{y: '2025', name: 'GTreasury', what: 'Treasury', price: 1.0},
@@ -184,10 +183,10 @@ export const Empire: React.FC<P> = ({f, dur}) => {
 	});
 	return (
 		<Area top={320}>
-			<Point f={f} n="4" label="INFRASTRUKTUR" color={C.green} />
+			<Point f={f} label="RIPPLE BAUT" color={C.green} />
 			<Pop f={f} at={0}>
 				<H2 style={{textAlign: 'center'}}>
-					Ripple kauft die<br />
+					Ripple baut die<br />
 					<span style={{color: XC.cyan}}>Finanz-Infrastruktur</span>
 				</H2>
 			</Pop>
@@ -231,7 +230,7 @@ export const Bny: React.FC<P> = ({f, dur}) => {
 	const link = easeInOut(range(f, 26, 56));
 	return (
 		<Area>
-			<Point f={f} n="3" label="BNY" color={C.gold} />
+			<Point f={f} label="NEWS" color={C.gold} />
 			<div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 50}}>
 				<Pop f={f} at={6} from="left">
 					<div style={{width: 380, height: 260, borderRadius: 24, background: 'linear-gradient(160deg,#1d2a3e,#0f1622)', border: '2px solid rgba(255,255,255,0.14)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center'}}>
@@ -271,10 +270,10 @@ export const Volume: React.FC<P> = ({f, dur}) => {
 	const k2 = clamp01((f - dur * 0.42) / 12);
 	return (
 		<Area top={420}>
-			<Small style={{textAlign: 'center', fontFamily: F.mono, fontWeight: 800, fontSize: 30}}>DAS ZIEL · 2025 ÜBER RIPPLE ERMÖGLICHT</Small>
+			<Small style={{textAlign: 'center', fontFamily: F.mono, fontWeight: 800, fontSize: 30}}>2025 VON RIPPLE ERMÖGLICHT</Small>
 			<div style={{textAlign: 'center', fontFamily: F.display, fontSize: 250, lineHeight: 1, color: C.green, marginTop: 10, textShadow: `0 0 60px ${C.green}44`}}>{de(v)}</div>
 			<div style={{textAlign: 'center', fontFamily: F.display, fontSize: 96, color: C.text, lineHeight: 1}}>BILLIONEN $</div>
-			<Small style={{textAlign: 'center', marginTop: 16}}>Transaktionsvolumen · laut Ripple-CFO</Small>
+			<Small style={{textAlign: 'center', marginTop: 16}}>Transaktionen über Ripples Netzwerk (nicht XRP-Volumen) · laut Ripple-CFO</Small>
 			<div style={{opacity: k2, transform: `translateY(${(1 - easeOut(k2)) * 40}px)`, marginTop: 70}}>
 				<Card style={{textAlign: 'center'}} glow={XC.cyan}>
 					<div style={{fontFamily: F.sans, fontWeight: 800, fontSize: 40, color: C.dim}}>Die meisten davon:</div>
@@ -294,9 +293,9 @@ export const Budget: React.FC<P> = ({f, dur}) => {
 	const pct = Math.round(30 + 40 * g);
 	return (
 		<Area>
-			<Point f={f} n="2" label="DAS PROBLEM DER BANKEN" color={C.red} />
+			<Point f={f} label="DAS PROBLEM DER BANKEN" color={C.red} />
 			<Pop f={f} at={10}>
-				<div style={{borderRadius: 22, overflow: 'hidden', border: '2px solid rgba(255,255,255,0.14)', boxShadow: '0 30px 80px rgba(0,0,0,0.6)', height: 600}}>
+				<div style={{borderRadius: 22, overflow: 'hidden', border: '2px solid rgba(255,255,255,0.14)', boxShadow: '0 30px 80px rgba(0,0,0,0.6)', height: 520}}>
 					<Img src={staticFile('img/tweet-zerohash-crop.jpg')} style={{width: '100%', display: 'block'}} />
 				</div>
 			</Pop>
@@ -315,6 +314,9 @@ export const Budget: React.FC<P> = ({f, dur}) => {
 				</div>
 				<Small style={{marginTop: 14, fontSize: 22, textAlign: 'center'}}>Prognose des Zero-Hash-CEO · via Eleanor Terrett / X</Small>
 			</div>
+			<div style={{textAlign: 'center', marginTop: 34}}>
+				<Stamp text="CHANCE FÜR INFRASTRUKTUR" k={clamp01((f - (dur - 75)) / 9)} color={C.green} size={60} rot={-3} />
+			</div>
 		</Area>
 	);
 };
@@ -329,7 +331,7 @@ const Week: React.FC<{f: number; at: number; color: string; filled: (d: number) 
 				<div style={{fontFamily: F.sans, fontWeight: 900, fontSize: 40, color}}>{label}</div>
 				<div style={{fontFamily: F.mono, fontWeight: 800, fontSize: 28, color: C.dim}}>{sub}</div>
 			</div>
-			<div style={{display: 'flex', gap: 10, height: 220}}>
+			<div style={{display: 'flex', gap: 10, height: 170}}>
 				{DAYS.map((d, i) => {
 					const fill = filled(i);
 					return (
@@ -348,13 +350,21 @@ const Week: React.FC<{f: number; at: number; color: string; filled: (d: number) 
 export const Clock: React.FC<P> = ({f, dur}) => (
 	<Area>
 		<Pop f={f} at={0}>
-			<H2 style={{textAlign: 'center', marginBottom: 50}}>
+			<H2 style={{textAlign: 'center', marginBottom: 30}}>
 				23/5 <span style={{color: C.dim}}>vs.</span> <span style={{color: XC.cyan}}>24/7</span>
 			</H2>
 		</Pop>
-		<Week f={f} at={10} color={C.gold} filled={(d) => (d < 5 ? 23 / 24 : 0)} label="Wall Street" sub="23/5 · seit 6. Dez 2026" />
-		<div style={{height: 50}} />
-		<Week f={f} at={dur * 0.45} color={XC.cyan} filled={() => 1} label="XRP Ledger" sub="24/7 · seit 2012" />
+		<Pop f={f} at={6}>
+			<Card style={{marginBottom: 40, padding: '22px 28px'}} glow={C.red}>
+				<div style={{fontFamily: F.sans, fontWeight: 800, fontSize: 32, color: C.text, lineHeight: 1.25}}>
+					Wochenende = Geld steht still → Banken müssen <span style={{color: C.red}}>zusätzliche Sicherheiten</span> hinterlegen
+				</div>
+				<Small style={{marginTop: 8, fontSize: 22}}>Carolyn Weinberg, BNY · via Eleanor Terrett / X</Small>
+			</Card>
+		</Pop>
+		<Week f={f} at={dur * 0.3} color={C.gold} filled={(d) => (d < 5 ? 23 / 24 : 0)} label="Wall Street" sub="23/5 · seit 6. Dez 2026" />
+		<div style={{height: 34}} />
+		<Week f={f} at={dur * 0.6} color={XC.cyan} filled={() => 1} label="XRP Ledger" sub="24/7 · seit 2012" />
 	</Area>
 );
 
@@ -381,11 +391,58 @@ export const Bridge: React.FC<P> = ({f, dur}) => {
 	);
 };
 
+/* xrp use ---------------------------------------------------------------- */
+const Flame: React.FC<{size: number; t: number}> = ({size, t}) => (
+	<svg width={size} height={size} viewBox="0 0 60 60">
+		<path d={`M30,4 C${34 + Math.sin(t / 3) * 2},18 46,22 46,38 C46,50 38,56 30,56 C22,56 14,50 14,38 C14,28 22,24 24,14 C28,20 30,24 32,26 C${32 + Math.sin(t / 4)},18 30,10 30,4 Z`} fill={C.btc} />
+		<path d="M30,30 C34,36 38,40 38,46 C38,52 34,54 30,54 C26,54 22,52 22,46 C22,40 27,38 30,30 Z" fill={C.gold} />
+	</svg>
+);
+export const XrpUse: React.FC<P> = ({f, dur}) => {
+	const k3 = clamp01((f - dur * 0.62) / 10);
+	return (
+		<Area>
+			<Pop f={f} at={0}>
+				<H2 style={{textAlign: 'center', fontSize: 80}}>
+					Und was hat <span style={{color: XC.cyan}}>XRP</span> davon?
+				</H2>
+			</Pop>
+			<div style={{marginTop: 60, display: 'flex', flexDirection: 'column', gap: 26}}>
+				<Pop f={f} at={dur * 0.2} from="left">
+					<Card style={{display: 'flex', alignItems: 'center', gap: 26}} glow={C.btc}>
+						<Flame size={90} t={f} />
+						<div>
+							<div style={{fontFamily: F.sans, fontWeight: 900, fontSize: 40, color: C.text}}>Jede Transaktion</div>
+							<div style={{fontFamily: F.sans, fontWeight: 800, fontSize: 32, color: C.dim}}>verbrennt XRP als Gebühr</div>
+						</div>
+					</Card>
+				</Pop>
+				<Pop f={f} at={dur * 0.4} from="right">
+					<Card style={{display: 'flex', alignItems: 'center', gap: 26}} glow={XC.cyan}>
+						<div style={{width: 90, display: 'flex', justifyContent: 'center'}}>
+							<Lock size={80} color={XC.cyan} />
+						</div>
+						<div>
+							<div style={{fontFamily: F.sans, fontWeight: 900, fontSize: 40, color: C.text}}>Jedes Konto</div>
+							<div style={{fontFamily: F.sans, fontWeight: 800, fontSize: 32, color: C.dim}}>braucht eine XRP-Reserve</div>
+						</div>
+					</Card>
+				</Pop>
+			</div>
+			<div style={{textAlign: 'center', marginTop: 60, opacity: k3, transform: `scale(${0.85 + 0.15 * easeOutBack(k3)})`}}>
+				<div style={{fontFamily: F.display, fontSize: 110, color: C.green, lineHeight: 1.05, textShadow: `0 0 50px ${C.green}55`}}>
+					MEHR NUTZUNG<br />= MEHR BEDARF
+				</div>
+			</div>
+		</Area>
+	);
+};
+
 /* 11 ---------------------------------------------------------------- outro */
 export const Outro: React.FC<P> = ({f}) => {
 	const kn = clamp01((f - 16) / 8);
 	const k2 = clamp01((f - 52) / 14);
-	const k3 = clamp01((f - 110) / 16);
+	const k3 = clamp01((f - 120) / 16);
 	return (
 		<div style={{position: 'absolute', inset: 0}}>
 			<div style={{position: 'absolute', left: 0, right: 0, top: 400, textAlign: 'center'}}>
@@ -397,6 +454,9 @@ export const Outro: React.FC<P> = ({f}) => {
 				<div style={{fontFamily: F.display, fontSize: 104, lineHeight: 1.05, color: C.gold, marginTop: 80, opacity: k2, transform: `scale(${0.9 + 0.1 * easeOutBack(k2)})`, textShadow: `0 0 60px ${C.gold}55`, padding: '0 40px'}}>
 					HIER WIRD DIE INFRASTRUKTUR VON MORGEN GEBAUT.
 				</div>
+				<div style={{marginTop: 60, opacity: clamp01((f - 100) / 10)}}>
+					<Chip bg="rgba(255,255,255,0.1)" style={{fontSize: 40, padding: '16px 34px', fontFamily: F.sans, fontWeight: 900}}>Was meint ihr? ↓</Chip>
+				</div>
 			</div>
 			<div style={{position: 'absolute', left: 60, right: 60, bottom: 110, textAlign: 'center', opacity: k3}}>
 				<Small style={{fontSize: 26}}>Meinung, keine Anlageberatung. Keine Kursprognose.</Small>
@@ -407,6 +467,6 @@ export const Outro: React.FC<P> = ({f}) => {
 };
 
 export const SCENE_COMPONENTS: Record<string, React.FC<P>> = {
-	intro: Intro, panic: Panic, chart: Chart, status: Status, budget: Budget, bny: Bny,
+	intro: Intro, chart: Chart, xrpUse: XrpUse, status: Status, budget: Budget, bny: Bny,
 	clock: Clock, empire: Empire, volume: Volume, bridge: Bridge, outro: Outro,
 };

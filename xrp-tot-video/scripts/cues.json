@@ -1,72 +1,72 @@
 {
   "fps": 30,
-  "duration": 87.9,
+  "duration": 83.6,
   "scenes": [
     {
       "id": "intro",
       "mood": "tension",
       "start": 0,
-      "dur": 3.4
-    },
-    {
-      "id": "panic",
-      "mood": "tension",
-      "start": 3.4,
-      "dur": 7
-    },
-    {
-      "id": "chart",
-      "mood": "explain",
-      "start": 10.4,
-      "dur": 9
-    },
-    {
-      "id": "status",
-      "mood": "explain",
-      "start": 19.4,
-      "dur": 7
-    },
-    {
-      "id": "budget",
-      "mood": "explain",
-      "start": 26.4,
-      "dur": 10
+      "dur": 3.6
     },
     {
       "id": "bny",
       "mood": "build",
-      "start": 36.4,
-      "dur": 9
+      "start": 3.6,
+      "dur": 7.5
     },
     {
       "id": "clock",
       "mood": "build",
-      "start": 45.4,
+      "start": 11.1,
+      "dur": 11
+    },
+    {
+      "id": "chart",
+      "mood": "explain",
+      "start": 22.1,
       "dur": 8.5
+    },
+    {
+      "id": "status",
+      "mood": "explain",
+      "start": 30.6,
+      "dur": 5.5
+    },
+    {
+      "id": "budget",
+      "mood": "explain",
+      "start": 36.1,
+      "dur": 10
     },
     {
       "id": "empire",
       "mood": "build",
-      "start": 53.9,
-      "dur": 12
+      "start": 46.1,
+      "dur": 9
     },
     {
       "id": "volume",
       "mood": "build",
-      "start": 65.9,
-      "dur": 10
+      "start": 55.1,
+      "dur": 8
+    },
+    {
+      "id": "xrpUse",
+      "mood": "build",
+      "start": 63.1,
+      "dur": 8.5
     },
     {
       "id": "bridge",
       "mood": "question",
-      "start": 75.9,
-      "dur": 5
+      "start": 71.6,
+      "dur": 4.5
     },
     {
       "id": "outro",
       "mood": "finale",
-      "start": 80.9,
-      "dur": 7
+      "start": 76.1,
+      "dur": 7.5
     }
   ],
   "vo": []
