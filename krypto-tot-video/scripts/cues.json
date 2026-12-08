@@ -1,0 +1,67 @@
+{
+  "fps": 30,
+  "duration": 81.9,
+  "scenes": [
+    {
+      "id": "intro",
+      "mood": "tension",
+      "start": 0,
+      "dur": 3.4
+    },
+    {
+      "id": "panic",
+      "mood": "tension",
+      "start": 3.4,
+      "dur": 8.5
+    },
+    {
+      "id": "notOnly",
+      "mood": "explain",
+      "start": 11.9,
+      "dur": 11
+    },
+    {
+      "id": "harvest",
+      "mood": "explain",
+      "start": 22.9,
+      "dur": 10
+    },
+    {
+      "id": "oldNew",
+      "mood": "explain",
+      "start": 32.9,
+      "dur": 11
+    },
+    {
+      "id": "chart",
+      "mood": "build",
+      "start": 43.9,
+      "dur": 8
+    },
+    {
+      "id": "flip",
+      "mood": "build",
+      "start": 51.9,
+      "dur": 8.5
+    },
+    {
+      "id": "narrative",
+      "mood": "question",
+      "start": 60.4,
+      "dur": 6
+    },
+    {
+      "id": "history",
+      "mood": "question",
+      "start": 66.4,
+      "dur": 7.5
+    },
+    {
+      "id": "outro",
+      "mood": "finale",
+      "start": 73.9,
+      "dur": 8
+    }
+  ],
+  "vo": []
+}
