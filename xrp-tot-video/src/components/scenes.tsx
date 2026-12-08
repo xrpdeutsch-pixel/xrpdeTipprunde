@@ -12,17 +12,30 @@ const Area: React.FC<{children: React.ReactNode; top?: number}> = ({children}) =
 );
 const de = (n: number, d = 0) => n.toLocaleString('de-DE', {minimumFractionDigits: d, maximumFractionDigits: d});
 
+const Point: React.FC<{f: number; n: string; label: string; color?: string}> = ({f, n, label, color = XC.cyan}) => {
+	const k = clamp01(f / 12);
+	return (
+		<div style={{display: 'flex', justifyContent: 'center', marginBottom: 30, opacity: k, transform: `translateY(${(1 - easeOut(k)) * -20}px)`}}>
+			<div style={{display: 'flex', alignItems: 'center', gap: 14, border: `2px solid ${color}88`, borderRadius: 40, padding: '8px 26px 8px 10px', background: color + '14'}}>
+				<div style={{width: 48, height: 48, borderRadius: 24, background: color, color: C.bg0, fontFamily: F.display, fontSize: 30, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>{n}</div>
+				<div style={{fontFamily: F.sans, fontWeight: 900, fontSize: 32, color, letterSpacing: 2}}>{label}</div>
+			</div>
+		</div>
+	);
+};
+
 /* 0 ---------------------------------------------------------------- intro */
-export const Intro: React.FC<P> = ({f, dur}) => {
+export const Intro: React.FC<P> = ({f}) => {
 	const k1 = 0.94 + 0.06 * easeOut(clamp01(f / 20));
+	const kt = clamp01((f - 26) / 8);
 	return (
 		<div style={{position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column'}}>
 			<div style={{textAlign: 'center', transform: `scale(${k1})`, opacity: clamp01(f / 8)}}>
-				<div style={{fontFamily: F.display, fontSize: 230, lineHeight: 0.95, color: C.text}}>
-					IST <span style={{color: XC.cyan, textShadow: `0 0 50px ${XC.cyan}55`}}>XRP</span>
+				<div style={{fontFamily: F.display, fontSize: 300, lineHeight: 0.95, color: XC.cyan, textShadow: `0 0 50px ${XC.cyan}55`}}>XRP</div>
+				<div style={{fontFamily: F.display, fontSize: 250, lineHeight: 0.95, color: C.text}}>
+					IST <span style={{color: C.red, opacity: kt, textShadow: `0 0 40px ${C.red}55`}}>TOT.</span>
 				</div>
-				<div style={{fontFamily: F.display, fontSize: 260, lineHeight: 0.95, color: C.red, textShadow: `0 0 40px ${C.red}55`}}>TOT?</div>
-				<div style={{fontFamily: F.sans, fontWeight: 800, fontSize: 40, color: C.dim, marginTop: 34, opacity: clamp01((f - 18) / 12)}}>Quanten-Panik am Kryptomarkt</div>
+				<div style={{fontFamily: F.sans, fontWeight: 800, fontSize: 46, color: C.dim, marginTop: 34, opacity: clamp01((f - 50) / 10)}}>Sagen sie. Schon wieder.</div>
 			</div>
 		</div>
 	);
@@ -31,18 +44,18 @@ export const Intro: React.FC<P> = ({f, dur}) => {
 /* 1 ---------------------------------------------------------------- panic */
 const FEARS = ['Knacken Quantencomputer Krypto?', 'Ist XRP am Ende?', 'Alles verkaufen?', 'Sind meine Coins sicher?'];
 export const Panic: React.FC<P> = ({f, dur}) => {
-	const meter = easeInOut(range(f, dur * 0.45, dur * 0.9));
+	const meter = easeInOut(range(f, 40, 90));
 	return (
 		<Area>
 			<Pop f={f} at={0}>
-				<Breaking label="BREAKING" right="2. DEZ 2026" />
+				<Breaking label="BREAKING" right="DEZ 2026" />
 			</Pop>
 			<Card style={{marginTop: 18}}>
-				<Words f={f} at={6} text="NSA: Der Umstieg auf quantensichere Verschlüsselung soll schneller gehen." style={{fontFamily: F.sans, fontWeight: 900, fontSize: 56, lineHeight: 1.12, color: C.text}} hi={/quantensichere|schneller/} hiColor={XC.cyan} />
+				<Words f={f} at={6} text="Quantencomputer: Panik am Kryptomarkt." style={{fontFamily: F.sans, fontWeight: 900, fontSize: 56, lineHeight: 1.12, color: C.text}} hi={/Panik/} hiColor={C.red} />
 			</Card>
-			<div style={{position: 'relative', height: 640, marginTop: 40}}>
+			<div style={{position: 'relative', height: 560, marginTop: 30}}>
 				{FEARS.map((t, i) => {
-					const at = dur * 0.32 + i * 14;
+					const at = 12 + i * 10;
 					const k = clamp01((f - at) / 10);
 					const x = [30, 290, 60, 330][i];
 					const y = [20, 170, 330, 470][i];
@@ -56,7 +69,7 @@ export const Panic: React.FC<P> = ({f, dur}) => {
 					);
 				})}
 			</div>
-			<div style={{marginTop: 10, opacity: clamp01((f - dur * 0.45) / 10)}}>
+			<div style={{marginTop: 10, opacity: clamp01((f - 36) / 10)}}>
 				<div style={{display: 'flex', justifyContent: 'space-between', fontFamily: F.mono, fontWeight: 800, fontSize: 28, color: C.dim}}>
 					<span>STIMMUNG</span>
 					<span style={{color: C.red}}>PANIK</span>
@@ -65,102 +78,12 @@ export const Panic: React.FC<P> = ({f, dur}) => {
 					<div style={{height: '100%', width: `${meter * 100}%`, background: `linear-gradient(90deg, ${C.gold}, ${C.red})`, boxShadow: `0 0 30px ${C.red}`}} />
 				</div>
 			</div>
-		</Area>
-	);
-};
-
-/* 2 ---------------------------------------------------------------- not only crypto */
-const TILES = ['Banken', 'Kreditkarten', 'Online-Banking', 'E-Mail & Chats', 'Staaten & Behörden', 'Krypto'];
-export const NotOnly: React.FC<P> = ({f, dur}) => {
-	const s1 = clamp01((f - 18) / 9);
-	const t0 = dur * 0.3;
-	return (
-		<Area>
-			<div style={{textAlign: 'center'}}>
-				<Small style={{fontFamily: F.mono, fontWeight: 800, fontSize: 28, opacity: s1}}>LAUT NSA</Small>
-				<div style={{marginTop: 14}}>
-					<Stamp text="KEINE AKUTE BEDROHUNG" k={s1} color={C.green} size={70} rot={-3} />
+			<div style={{marginTop: 50, textAlign: 'center', opacity: clamp01((f - dur * 0.55) / 12)}}>
+				<div style={{fontFamily: F.sans, fontWeight: 900, fontSize: 56, color: C.text}}>
+					Doch im Hintergrund<br />
+					<span style={{color: XC.cyan}}>passiert etwas Großes.</span>
 				</div>
 			</div>
-			<Pop f={f} at={t0 - 10}>
-				<H2 style={{marginTop: 70, textAlign: 'center'}}>
-					Betroffen ist <span style={{color: XC.cyan}}>nicht nur Krypto</span>
-				</H2>
-			</Pop>
-			<div style={{display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 22, marginTop: 44}}>
-				{TILES.map((t, i) => {
-					const at = t0 + i * 7;
-					const k = clamp01((f - at) / 12);
-					const crypto = t === 'Krypto';
-					const pulse = 0.6 + 0.4 * Math.sin(f / 6 + i);
-					return (
-						<div key={t} style={{opacity: k, transform: `scale(${0.8 + 0.2 * easeOutBack(k)})`, background: 'rgba(255,255,255,0.05)', border: `2px solid ${crypto ? XC.cyan + '88' : 'rgba(255,255,255,0.1)'}`, borderRadius: 20, padding: '24px 22px', display: 'flex', alignItems: 'center', gap: 18}}>
-							<div style={{opacity: pulse}}>
-								<Lock size={54} color={crypto ? XC.cyan : C.gold} />
-							</div>
-							<div style={{fontFamily: F.sans, fontWeight: 800, fontSize: 36, color: C.text}}>{t}</div>
-						</div>
-					);
-				})}
-			</div>
-			<Pop f={f} at={t0 + 52}>
-				<Card style={{marginTop: 34, textAlign: 'center', padding: '24px 28px'}}>
-					<div style={{fontFamily: F.sans, fontWeight: 800, fontSize: 34, color: C.text, lineHeight: 1.25}}>
-						Alle nutzen heutige <span style={{color: C.gold}}>Public-Key-Verschlüsselung</span>
-					</div>
-					<div style={{fontFamily: F.mono, fontWeight: 700, fontSize: 28, color: C.dim, marginTop: 8}}>RSA · elliptische Kurven</div>
-				</Card>
-			</Pop>
-		</Area>
-	);
-};
-
-/* 3 ---------------------------------------------------------------- old vs new */
-const Col: React.FC<{f: number; at: number; title: string; color: string; items: string[]; from: 'left' | 'right'}> = ({f, at, title, color, items, from}) => (
-	<Pop f={f} at={at} from={from} style={{flex: 1}}>
-		<div style={{background: color + '14', border: `2px solid ${color}66`, borderRadius: 22, padding: '26px 24px', height: 560}}>
-			<div style={{fontFamily: F.display, fontSize: 52, color, lineHeight: 1.05}}>{title}</div>
-			{items.map((t, i) => {
-				const k = clamp01((f - at - 14 - i * 10) / 10);
-				return (
-					<div key={i} style={{marginTop: 28, opacity: k, transform: `translateY(${(1 - k) * 20}px)`, fontFamily: F.sans, fontWeight: 800, fontSize: 34, color: C.text, lineHeight: 1.2, display: 'flex', gap: 12}}>
-						<span style={{color}}>{from === 'left' ? '✕' : '✓'}</span>
-						<span>{t}</span>
-					</div>
-				);
-			})}
-		</div>
-	</Pop>
-);
-export const OldNew: React.FC<P> = ({f, dur}) => {
-	const qAt = dur * 0.55;
-	const ring = easeInOut(range(f, qAt + 8, qAt + 50));
-	const R = 70;
-	const circ = 2 * Math.PI * R;
-	return (
-		<Area>
-			<Pop f={f} at={0}>
-				<H2 style={{textAlign: 'center'}}>Alt gegen Neu</H2>
-			</Pop>
-			<div style={{display: 'flex', gap: 22, marginTop: 40}}>
-				<Col f={f} at={6} title="ALTES FINANZSYSTEM" color={C.red} from="left" items={['Tausende Einzelsysteme', 'Teils jahrzehntealte IT', 'Updates dauern Jahre']} />
-				<Col f={f} at={30} title="BLOCKCHAIN" color={C.green} from="right" items={['Ein gemeinsames Netzwerk', 'Offener, prüfbarer Code', 'Ein Upgrade für alle']} />
-			</div>
-			<Pop f={f} at={qAt}>
-				<Card style={{marginTop: 34, display: 'flex', alignItems: 'center', gap: 28}} glow={C.gold}>
-					<svg width={180} height={180} viewBox="0 0 180 180" style={{flexShrink: 0}}>
-						<circle cx={90} cy={90} r={R} fill="none" stroke="rgba(255,255,255,0.1)" strokeWidth={18} />
-						<circle cx={90} cy={90} r={R} fill="none" stroke={C.gold} strokeWidth={18} strokeLinecap="round" strokeDasharray={circ} strokeDashoffset={circ * (1 - 0.7 * ring)} transform="rotate(-90 90 90)" />
-						<text x={90} y={104} textAnchor="middle" fontFamily={F.display} fontSize={50} fill={C.text}>{Math.round(70 * ring)}%</text>
-					</svg>
-					<div>
-						<div style={{fontFamily: F.sans, fontWeight: 800, fontSize: 32, color: C.text, lineHeight: 1.25}}>
-							des Tech-Budgets könnten Banken künftig für <span style={{color: C.gold}}>Wartung & Absicherung alter Systeme</span> aufwenden
-						</div>
-						<Small style={{marginTop: 10, fontSize: 24}}>Erwartung des CEO von Zero Hash · „bis zu“</Small>
-					</div>
-				</Card>
-			</Pop>
 		</Area>
 	);
 };
@@ -177,11 +100,12 @@ export const Chart: React.FC<P> = ({f, dur}) => {
 	// focus point: XRP Ledger row (image coords 0..1)
 	const fx = lerp(0.5, 0.33, zoom);
 	const fy = lerp(0.5, 0.898, zoom);
-	const boxH = 640;
+	const boxH = 560;
 	const tx = Math.max(IW - IW * sc, Math.min(0, IW / 2 - fx * IW * sc));
 	const ty = Math.max(boxH - IH * sc, Math.min(0, boxH / 2 - fy * IH * sc));
 	return (
 		<Area>
+			<Point f={f} n="1" label="SICHERHEIT" />
 			<div style={{display: 'flex', alignItems: 'baseline', gap: 22, justifyContent: 'center'}}>
 				<div style={{fontFamily: F.display, fontSize: 150, color: XC.cyan, lineHeight: 1, textShadow: `0 0 40px ${XC.cyan}55`}}>{n}</div>
 				<div style={{fontFamily: F.sans, fontWeight: 900, fontSize: 52, color: C.text, lineHeight: 1.05}}>
@@ -252,7 +176,7 @@ const DEALS: {y: string; name: string; what: string; price: number | null}[] = [
 	{y: '2025', name: 'GTreasury', what: 'Treasury', price: 1.0},
 ];
 export const Empire: React.FC<P> = ({f, dur}) => {
-	const step = (dur * 0.62) / DEALS.length;
+	const step = 34;
 	let sum = 0;
 	DEALS.forEach((d, i) => {
 		const k = easeOut(clamp01((f - 14 - i * step - 6) / 14));
@@ -260,18 +184,19 @@ export const Empire: React.FC<P> = ({f, dur}) => {
 	});
 	return (
 		<Area top={320}>
+			<Point f={f} n="4" label="INFRASTRUKTUR" color={C.green} />
 			<Pop f={f} at={0}>
 				<H2 style={{textAlign: 'center'}}>
 					Ripple kauft die<br />
 					<span style={{color: XC.cyan}}>Finanz-Infrastruktur</span>
 				</H2>
 			</Pop>
-			<div style={{marginTop: 40, display: 'flex', flexDirection: 'column', gap: 16}}>
+			<div style={{marginTop: 40, display: 'flex', flexDirection: 'column', gap: 12}}>
 				{DEALS.map((d, i) => {
 					const at = 14 + i * step;
 					return (
 						<Pop key={i} f={f} at={at} from={i % 2 ? 'right' : 'left'}>
-							<div style={{display: 'flex', alignItems: 'center', gap: 20, background: 'rgba(255,255,255,0.05)', border: '2px solid rgba(255,255,255,0.1)', borderLeft: `8px solid ${XC.cyan}`, borderRadius: 16, padding: '20px 24px'}}>
+							<div style={{display: 'flex', alignItems: 'center', gap: 20, background: 'rgba(255,255,255,0.05)', border: '2px solid rgba(255,255,255,0.1)', borderLeft: `8px solid ${XC.cyan}`, borderRadius: 16, padding: '14px 24px'}}>
 								<div style={{fontFamily: F.mono, fontWeight: 800, fontSize: 28, color: C.dim, width: 84}}>{d.y}</div>
 								<div style={{flex: 1}}>
 									<div style={{fontFamily: F.sans, fontWeight: 900, fontSize: 40, color: C.text}}>{d.name}</div>
@@ -284,10 +209,18 @@ export const Empire: React.FC<P> = ({f, dur}) => {
 				})}
 			</div>
 			<Pop f={f} at={14 + DEALS.length * step}>
-				<div style={{textAlign: 'center', marginTop: 34}}>
-					<div style={{fontFamily: F.display, fontSize: 120, color: C.green, lineHeight: 1, textShadow: `0 0 40px ${C.green}44`}}>≈ {de(sum, 1)} Mrd $</div>
+				<div style={{textAlign: 'center', marginTop: 24}}>
+					<div style={{fontFamily: F.display, fontSize: 100, color: C.green, lineHeight: 1, textShadow: `0 0 40px ${C.green}44`}}>≈ {de(sum, 1)} Mrd $</div>
 					<Small style={{marginTop: 8}}>Summe der öffentlich bekannten Kaufpreise</Small>
 				</div>
+			</Pop>
+			<Pop f={f} at={dur - 110}>
+				<Card style={{marginTop: 30, display: 'flex', alignItems: 'center', gap: 22}} glow={XC.cyan}>
+					<Chip bg={XC.cyan + '22'} color={XC.cyan} style={{fontSize: 34}}>RLUSD</Chip>
+					<div style={{flex: 1, fontFamily: F.sans, fontWeight: 800, fontSize: 32, color: C.text}}>Ripples eigener Stablecoin</div>
+					<div style={{fontFamily: F.mono, fontWeight: 800, fontSize: 34, color: C.green}}>≈ 2,8 Mrd $</div>
+				</Card>
+				<Small style={{textAlign: 'center', marginTop: 8, fontSize: 22}}>Marktkapitalisierung, Stand 2.12.2026</Small>
 			</Pop>
 		</Area>
 	);
@@ -298,9 +231,7 @@ export const Bny: React.FC<P> = ({f, dur}) => {
 	const link = easeInOut(range(f, 26, 56));
 	return (
 		<Area>
-			<Pop f={f} at={0}>
-				<Breaking label="NEWS" right="GOLDMAN SACHS FIN. SERVICES CONF." />
-			</Pop>
+			<Point f={f} n="3" label="BNY" color={C.gold} />
 			<div style={{display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: 50}}>
 				<Pop f={f} at={6} from="left">
 					<div style={{width: 380, height: 260, borderRadius: 24, background: 'linear-gradient(160deg,#1d2a3e,#0f1622)', border: '2px solid rgba(255,255,255,0.14)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center'}}>
@@ -324,10 +255,12 @@ export const Bny: React.FC<P> = ({f, dur}) => {
 					<Chip bg={C.gold + '22'} color={C.gold}>ÄLTESTE BANK DER USA</Chip>
 				</div>
 			</Pop>
-			<Card style={{marginTop: 36}}>
-				<Words f={f} at={40} speed={1.3} text="BNY arbeitet daran, den XRP Ledger für digitale Transferstellen-Dienste zu nutzen – unter anderem für Geldmarktfonds." style={{fontFamily: F.sans, fontWeight: 900, fontSize: 50, lineHeight: 1.14, color: C.text}} hi={/XRP|Ledger|Geldmarktfonds\.?/} hiColor={XC.cyan} />
-			</Card>
-			<Small style={{marginTop: 22, textAlign: 'center', opacity: clamp01((f - dur * 0.6) / 10)}}>Status: in Arbeit · laut Eleanor Terrett / X</Small>
+			<Pop f={f} at={44} from="scale">
+				<div style={{marginTop: 36, borderRadius: 22, overflow: 'hidden', border: `2px solid ${XC.cyan}66`, boxShadow: `0 30px 80px rgba(0,0,0,0.6), 0 0 40px ${XC.cyan}22`}}>
+					<Img src={staticFile('img/tweet-bny.jpg')} style={{width: '100%', display: 'block'}} />
+				</div>
+			</Pop>
+			<Small style={{marginTop: 18, textAlign: 'center', opacity: clamp01((f - 60) / 10)}}>Goldman Sachs Financial Services Conference · Status: in Arbeit</Small>
 		</Area>
 	);
 };
@@ -335,85 +268,145 @@ export const Bny: React.FC<P> = ({f, dur}) => {
 /* 8 ---------------------------------------------------------------- 16 trillion */
 export const Volume: React.FC<P> = ({f, dur}) => {
 	const v = 16 * easeOut(range(f, 10, 50));
-	const k2 = clamp01((f - dur * 0.5) / 12);
+	const k2 = clamp01((f - dur * 0.42) / 12);
 	return (
 		<Area top={420}>
-			<Small style={{textAlign: 'center', fontFamily: F.mono, fontWeight: 800, fontSize: 30}}>2025 ÜBER RIPPLE ERMÖGLICHT</Small>
+			<Small style={{textAlign: 'center', fontFamily: F.mono, fontWeight: 800, fontSize: 30}}>DAS ZIEL · 2025 ÜBER RIPPLE ERMÖGLICHT</Small>
 			<div style={{textAlign: 'center', fontFamily: F.display, fontSize: 250, lineHeight: 1, color: C.green, marginTop: 10, textShadow: `0 0 60px ${C.green}44`}}>{de(v)}</div>
 			<div style={{textAlign: 'center', fontFamily: F.display, fontSize: 96, color: C.text, lineHeight: 1}}>BILLIONEN $</div>
 			<Small style={{textAlign: 'center', marginTop: 16}}>Transaktionsvolumen · laut Ripple-CFO</Small>
 			<div style={{opacity: k2, transform: `translateY(${(1 - easeOut(k2)) * 40}px)`, marginTop: 70}}>
 				<Card style={{textAlign: 'center'}} glow={XC.cyan}>
-					<div style={{fontFamily: F.sans, fontWeight: 800, fontSize: 40, color: C.dim}}>Der Großteil davon:</div>
-					<div style={{fontFamily: F.sans, fontWeight: 900, fontSize: 64, color: XC.cyan, marginTop: 6}}>noch nicht on-chain</div>
+					<div style={{fontFamily: F.sans, fontWeight: 800, fontSize: 40, color: C.dim}}>Die meisten davon:</div>
+					<div style={{fontFamily: F.sans, fontWeight: 900, fontSize: 64, color: C.red, marginTop: 6}}>noch ohne Blockchain</div>
 				</Card>
-			</div>
-		</Area>
-	);
-};
-
-/* 9 ---------------------------------------------------------------- narrative */
-export const Narrative: React.FC<P> = ({f, dur}) => {
-	const st = clamp01((f - dur * 0.55) / 9);
-	return (
-		<Area top={380}>
-			<div style={{textAlign: 'center', fontFamily: F.display, fontSize: 420, lineHeight: 1, color: C.gold, opacity: 0.9 * clamp01(f / 10), transform: `rotate(${Math.sin(f / 20) * 4}deg) scale(${0.9 + 0.1 * easeOutBack(clamp01(f / 16))})`, textShadow: `0 0 80px ${C.gold}55`}}>?</div>
-			<Words f={f} at={8} text="Quantensicherheit – das Narrativ des nächsten Bullruns?" style={{textAlign: 'center', fontFamily: F.sans, fontWeight: 900, fontSize: 62, lineHeight: 1.12, color: C.text, marginTop: 20}} hi={/Bullruns\?/} hiColor={C.green} />
-			<div style={{textAlign: 'center', marginTop: 60}}>
-				<Stamp text="NIEMAND WEISS ES." k={st} color={C.gold} size={80} rot={-5} />
-			</div>
-		</Area>
-	);
-};
-
-/* 10 ---------------------------------------------------------------- builders */
-export const Builders: React.FC<P> = ({f, dur}) => {
-	const k2 = clamp01((f - dur * 0.45) / 10);
-	return (
-		<Area top={480}>
-			<Words f={f} at={4} text="Viele reden vom Tod von Krypto." style={{textAlign: 'center', fontFamily: F.sans, fontWeight: 900, fontSize: 60, color: C.dim, lineHeight: 1.15, textDecoration: k2 > 0 ? 'line-through' : undefined, textDecorationColor: C.red}} />
-			<div style={{opacity: k2, transform: `scale(${0.9 + 0.1 * easeOutBack(k2)})`, textAlign: 'center', marginTop: 60}}>
-				<div style={{fontFamily: F.display, fontSize: 130, color: C.green, lineHeight: 1, textShadow: `0 0 40px ${C.green}44`}}>ANDERE BAUEN.</div>
-				<div style={{display: 'flex', justifyContent: 'center', gap: 18, marginTop: 50, flexWrap: 'wrap'}}>
-					{['BNY', 'Ripple', 'Zero Hash'].map((n, i) => (
-						<Pop key={n} f={f} at={dur * 0.5 + i * 6}>
-							<Chip style={{fontSize: 36, padding: '14px 30px'}}>{n}</Chip>
-						</Pop>
-					))}
+				<div style={{textAlign: 'center', marginTop: 40, opacity: clamp01((f - (dur - 80)) / 10)}}>
+					<Stamp text="ZIEL: ON-CHAIN" k={clamp01((f - (dur - 80)) / 9)} color={C.green} size={84} rot={-4} />
 				</div>
+			</div>
+		</Area>
+	);
+};
+
+/* budget ---------------------------------------------------------------- */
+export const Budget: React.FC<P> = ({f, dur}) => {
+	const g = easeInOut(range(f, dur * 0.35, dur * 0.7));
+	const pct = Math.round(30 + 40 * g);
+	return (
+		<Area>
+			<Point f={f} n="2" label="DAS PROBLEM DER BANKEN" color={C.red} />
+			<Pop f={f} at={10}>
+				<div style={{borderRadius: 22, overflow: 'hidden', border: '2px solid rgba(255,255,255,0.14)', boxShadow: '0 30px 80px rgba(0,0,0,0.6)', height: 600}}>
+					<Img src={staticFile('img/tweet-zerohash-crop.jpg')} style={{width: '100%', display: 'block'}} />
+				</div>
+			</Pop>
+			<div style={{marginTop: 40, opacity: clamp01((f - dur * 0.3) / 10)}}>
+				<div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'baseline'}}>
+					<div style={{fontFamily: F.sans, fontWeight: 800, fontSize: 32, color: C.text}}>Tech-Budget für Reparatur & Wartung</div>
+					<div style={{fontFamily: F.display, fontSize: 90, color: g > 0.5 ? C.red : C.gold, lineHeight: 1}}>{pct}%</div>
+				</div>
+				<div style={{height: 34, borderRadius: 17, background: 'rgba(255,255,255,0.08)', marginTop: 12, overflow: 'hidden', position: 'relative'}}>
+					<div style={{height: '100%', width: `${pct}%`, background: `linear-gradient(90deg, ${C.gold}, ${C.red})`, boxShadow: `0 0 30px ${C.red}88`}} />
+					<div style={{position: 'absolute', left: '30%', top: 0, bottom: 0, width: 3, background: '#fff', opacity: 0.6}} />
+				</div>
+				<div style={{display: 'flex', justifyContent: 'space-between', fontFamily: F.mono, fontWeight: 700, fontSize: 24, color: C.dim, marginTop: 10}}>
+					<span>heute ~30 %</span>
+					<span>bald bis zu 70 %?</span>
+				</div>
+				<Small style={{marginTop: 14, fontSize: 22, textAlign: 'center'}}>Prognose des Zero-Hash-CEO · via Eleanor Terrett / X</Small>
+			</div>
+		</Area>
+	);
+};
+
+/* clock 24/7 ---------------------------------------------------------------- */
+const DAYS = ['MO', 'DI', 'MI', 'DO', 'FR', 'SA', 'SO'];
+const Week: React.FC<{f: number; at: number; color: string; filled: (d: number) => number; label: string; sub: string}> = ({f, at, color, filled, label, sub}) => {
+	const k = easeInOut(clamp01((f - at) / 40));
+	return (
+		<Pop f={f} at={at}>
+			<div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 12}}>
+				<div style={{fontFamily: F.sans, fontWeight: 900, fontSize: 40, color}}>{label}</div>
+				<div style={{fontFamily: F.mono, fontWeight: 800, fontSize: 28, color: C.dim}}>{sub}</div>
+			</div>
+			<div style={{display: 'flex', gap: 10, height: 220}}>
+				{DAYS.map((d, i) => {
+					const fill = filled(i);
+					return (
+						<div key={d} style={{flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8}}>
+							<div style={{flex: 1, width: '100%', borderRadius: 10, background: fill ? 'rgba(255,255,255,0.06)' : C.red + '22', border: fill ? 'none' : `2px dashed ${C.red}88`, position: 'relative', overflow: 'hidden'}}>
+								<div style={{position: 'absolute', left: 0, right: 0, bottom: 0, height: `${fill * 100 * k}%`, background: color, boxShadow: `0 0 20px ${color}66`}} />
+							</div>
+							<div style={{fontFamily: F.mono, fontWeight: 800, fontSize: 24, color: fill ? C.dim : C.red}}>{d}</div>
+						</div>
+					);
+				})}
+			</div>
+		</Pop>
+	);
+};
+export const Clock: React.FC<P> = ({f, dur}) => (
+	<Area>
+		<Pop f={f} at={0}>
+			<H2 style={{textAlign: 'center', marginBottom: 50}}>
+				23/5 <span style={{color: C.dim}}>vs.</span> <span style={{color: XC.cyan}}>24/7</span>
+			</H2>
+		</Pop>
+		<Week f={f} at={10} color={C.gold} filled={(d) => (d < 5 ? 23 / 24 : 0)} label="Wall Street" sub="23/5 · seit 6. Dez 2026" />
+		<div style={{height: 50}} />
+		<Week f={f} at={dur * 0.45} color={XC.cyan} filled={() => 1} label="XRP Ledger" sub="24/7 · seit 2012" />
+	</Area>
+);
+
+/* bridge ---------------------------------------------------------------- */
+export const Bridge: React.FC<P> = ({f, dur}) => {
+	const j = easeInOut(range(f, 20, dur * 0.6));
+	const k2 = clamp01((f - dur * 0.55) / 10);
+	return (
+		<Area>
+			<Pop f={f} at={0}>
+				<div style={{textAlign: 'center', fontFamily: F.display, fontSize: 110, lineHeight: 1, color: C.dim}}>
+					NICHT <span style={{textDecoration: 'line-through', textDecorationColor: C.red}}>ERSETZEN.</span>
+				</div>
+			</Pop>
+			<div style={{position: 'relative', height: 300, marginTop: 70}}>
+				<div style={{position: 'absolute', top: 40, left: lerp(0, 104, j), width: 380, height: 220, borderRadius: 24, background: 'linear-gradient(160deg,#1d2a3e,#0f1622)', border: '2px solid rgba(255,255,255,0.14)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: F.display, fontSize: 80, color: C.text}}>BANKEN</div>
+				<div style={{position: 'absolute', top: 40, right: lerp(0, 104, j), width: 380, height: 220, borderRadius: 24, background: `linear-gradient(160deg, ${XC.cyanDeep}55, #0f1622)`, border: `2px solid ${XC.cyan}88`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: F.display, fontSize: 80, color: XC.cyan}}>XRPL</div>
+				{j > 0.98 ? <div style={{position: 'absolute', left: '50%', top: 150, width: 56, height: 56, marginLeft: -28, marginTop: -28, borderRadius: 28, background: C.green, boxShadow: `0 0 60px ${C.green}`, opacity: k2 * 0.9}} /> : null}
+			</div>
+			<div style={{textAlign: 'center', marginTop: 60, opacity: k2, transform: `scale(${0.85 + 0.15 * easeOutBack(k2)})`}}>
+				<div style={{fontFamily: F.display, fontSize: 150, color: C.green, lineHeight: 1, textShadow: `0 0 50px ${C.green}55`}}>VERBINDEN.</div>
 			</div>
 		</Area>
 	);
 };
 
 /* 11 ---------------------------------------------------------------- outro */
-export const Outro: React.FC<P> = ({f, dur}) => {
-	const strike = clamp01((f - 34) / 10);
-	const k2 = clamp01((f - 48) / 14);
-	const k3 = clamp01((f - 90) / 16);
+export const Outro: React.FC<P> = ({f}) => {
+	const kn = clamp01((f - 16) / 8);
+	const k2 = clamp01((f - 52) / 14);
+	const k3 = clamp01((f - 110) / 16);
 	return (
 		<div style={{position: 'absolute', inset: 0}}>
-			<div style={{position: 'absolute', left: 0, right: 0, top: 470, textAlign: 'center'}}>
-				<div style={{fontFamily: F.display, fontSize: 170, lineHeight: 1, color: C.text, opacity: clamp01(f / 10)}}>
-					IST <span style={{color: XC.cyan}}>XRP</span>{' '}
-					<span style={{position: 'relative', color: C.red, opacity: 1 - strike * 0.5}}>
-						TOT?
-						<span style={{position: 'absolute', left: -10, top: '52%', height: 14, width: `${strike * 110}%`, background: C.red, borderRadius: 7, transform: 'rotate(-6deg)'}} />
-					</span>
+			<div style={{position: 'absolute', left: 0, right: 0, top: 400, textAlign: 'center'}}>
+				<div style={{fontFamily: F.display, fontSize: 200, lineHeight: 0.95, color: C.text, opacity: clamp01(f / 10)}}>
+					<span style={{color: XC.cyan}}>XRP</span>
+					<br />
+					IST <span style={{color: C.green, opacity: kn, display: 'inline-block', transform: `scale(${0.8 + 0.2 * easeOutBack(kn, 2)})`}}>NICHT</span> TOT.
 				</div>
-				<div style={{fontFamily: F.display, fontSize: 132, lineHeight: 1.05, color: C.gold, marginTop: 80, opacity: k2, transform: `scale(${0.9 + 0.1 * easeOutBack(k2)})`, textShadow: `0 0 60px ${C.gold}55`, padding: '0 40px'}}>
-					ODER FÄNGT ES GERADE ERST AN?
+				<div style={{fontFamily: F.display, fontSize: 104, lineHeight: 1.05, color: C.gold, marginTop: 80, opacity: k2, transform: `scale(${0.9 + 0.1 * easeOutBack(k2)})`, textShadow: `0 0 60px ${C.gold}55`, padding: '0 40px'}}>
+					HIER WIRD DIE INFRASTRUKTUR VON MORGEN GEBAUT.
 				</div>
 			</div>
 			<div style={{position: 'absolute', left: 60, right: 60, bottom: 110, textAlign: 'center', opacity: k3}}>
-				<Small style={{fontSize: 26}}>Keine Anlageberatung. Keine Kursprognose.</Small>
-				<Small style={{fontSize: 20, marginTop: 8}}>Quellen: GSR Research · NSA-Hinweis 2.12.2026 · The Block · Eleanor Terrett/X · Unternehmensangaben</Small>
+				<Small style={{fontSize: 26}}>Meinung, keine Anlageberatung. Keine Kursprognose.</Small>
+				<Small style={{fontSize: 20, marginTop: 8}}>Quellen: GSR Research · The Block · Eleanor Terrett/X (Goldman Sachs Fin. Services Conf.) · Nasdaq · RLUSD-Daten laut Branchenberichten · Unternehmensangaben</Small>
 			</div>
 		</div>
 	);
 };
 
 export const SCENE_COMPONENTS: Record<string, React.FC<P>> = {
-	intro: Intro, panic: Panic, notOnly: NotOnly, oldNew: OldNew, chart: Chart, status: Status,
-	empire: Empire, bny: Bny, volume: Volume, narrative: Narrative, builders: Builders, outro: Outro,
+	intro: Intro, panic: Panic, chart: Chart, status: Status, budget: Budget, bny: Bny,
+	clock: Clock, empire: Empire, volume: Volume, bridge: Bridge, outro: Outro,
 };

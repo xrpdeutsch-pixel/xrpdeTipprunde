@@ -1,6 +1,6 @@
 {
   "fps": 30,
-  "duration": 96.9,
+  "duration": 87.9,
   "scenes": [
     {
       "id": "intro",
@@ -12,67 +12,61 @@
       "id": "panic",
       "mood": "tension",
       "start": 3.4,
-      "dur": 8.5
-    },
-    {
-      "id": "notOnly",
-      "mood": "explain",
-      "start": 11.9,
-      "dur": 11
-    },
-    {
-      "id": "oldNew",
-      "mood": "explain",
-      "start": 22.9,
-      "dur": 10
+      "dur": 7
     },
     {
       "id": "chart",
-      "mood": "build",
-      "start": 32.9,
-      "dur": 11.5
+      "mood": "explain",
+      "start": 10.4,
+      "dur": 9
     },
     {
       "id": "status",
-      "mood": "build",
-      "start": 44.4,
-      "dur": 7.5
+      "mood": "explain",
+      "start": 19.4,
+      "dur": 7
     },
     {
-      "id": "empire",
-      "mood": "build",
-      "start": 51.9,
-      "dur": 9.5
+      "id": "budget",
+      "mood": "explain",
+      "start": 26.4,
+      "dur": 10
     },
     {
       "id": "bny",
       "mood": "build",
-      "start": 61.4,
-      "dur": 7.5
+      "start": 36.4,
+      "dur": 9
+    },
+    {
+      "id": "clock",
+      "mood": "build",
+      "start": 45.4,
+      "dur": 8.5
+    },
+    {
+      "id": "empire",
+      "mood": "build",
+      "start": 53.9,
+      "dur": 12
     },
     {
       "id": "volume",
       "mood": "build",
-      "start": 68.9,
-      "dur": 7.5
+      "start": 65.9,
+      "dur": 10
     },
     {
-      "id": "narrative",
+      "id": "bridge",
       "mood": "question",
-      "start": 76.4,
-      "dur": 5.5
-    },
-    {
-      "id": "builders",
-      "mood": "question",
-      "start": 81.9,
-      "dur": 6.5
+      "start": 75.9,
+      "dur": 5
     },
     {
       "id": "outro",
       "mood": "finale",
-      "start": 88.4,
-      "dur": 8.5
+      "start": 80.9,
+      "dur": 7
     }
   ],
   "vo": []

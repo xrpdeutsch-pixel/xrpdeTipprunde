@@ -36,7 +36,7 @@ const Header: React.FC<{frame: number}> = ({frame}) => {
 		<div style={{position: 'absolute', left: 60, right: 60, top: 110, opacity: k, transform: `translateY(${(1 - k) * -40}px)`}}>
 			<div style={{display: 'flex', alignItems: 'center', gap: 18}}>
 				<div style={{width: 64, height: 64, borderRadius: 32, background: C.text, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: F.display, fontSize: 26, color: C.bg0}}>XRP</div>
-				<div style={{fontFamily: F.sans, fontWeight: 800, fontSize: 34, color: C.text, letterSpacing: 1}}>QUANTEN-CHECK</div>
+				<div style={{fontFamily: F.sans, fontWeight: 800, fontSize: 34, color: C.text, letterSpacing: 1}}>XRP-CHECK</div>
 				<div style={{flex: 1}} />
 				<div style={{fontFamily: F.mono, fontWeight: 800, fontSize: 30, color: C.dim}}>
 					{String(Math.min(n, Math.max(1, i))).padStart(2, '0')} / {String(n).padStart(2, '0')}

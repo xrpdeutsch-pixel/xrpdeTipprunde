@@ -260,8 +260,11 @@ for i, s in enumerate(SC):
         sfx(ticks(1.1, 12, 30, 84, 96), t0 + 8 / 30, gain=0.4)
         sfx(stamp(), t0 + s['dur'] * 0.72, gain=0.4, send=0.3)
     if sid == 'empire':
-        step = s['dur'] * 0.62 / 5
-        for k in range(5): sfx(stamp(), t0 + (14 + k * step * 30) / 30 + 0.15, gain=0.18)
+        for k in range(5): sfx(stamp(), t0 + (14 + k * 34) / 30 + 0.15, gain=0.18)
+    if sid == 'budget':
+        sfx(riser(s['dur'] * 0.35, 200, 1500), t0 + s['dur'] * 0.35, gain=0.12)
+    if sid == 'bridge':
+        sfx(stamp(), t0 + s['dur'] * 0.6, gain=0.35, send=0.4)
     if sid == 'volume':
         sfx(ticks(1.3, 10, 34, 84, 100), t0 + 10 / 30, gain=0.45)
         sfx(boom(1.6), t0 + 50 / 30, gain=0.15, send=0.4)
