@@ -15,21 +15,23 @@ export const easeOutBack = (t: number, s = 1.7) => 1 + (s + 1) * Math.pow(t - 1,
 /* Scenes in order. min = minimum length in seconds (used until the voice-over is placed). */
 export type Mood = 'tension' | 'explain' | 'build' | 'question' | 'finale';
 export const SCENES: {id: string; min: number; mood: Mood}[] = [
-	{id: 'hook', min: 5.5, mood: 'tension'},
+	{id: 'hook', min: 3.6, mood: 'tension'},
+	{id: 'others', min: 6.5, mood: 'tension'},
 	{id: 'rewind', min: 3.2, mood: 'question'},
-	{id: 'y2018', min: 9, mood: 'explain'},
-	{id: 'y2019', min: 8.5, mood: 'explain'},
-	{id: 'y2122', min: 8, mood: 'explain'},
-	{id: 'y2324', min: 8, mood: 'build'},
-	{id: 'y2025', min: 9, mood: 'build'},
-	{id: 'y2026', min: 10, mood: 'build'},
-	{id: 'wall', min: 6.5, mood: 'build'},
+	{id: 'y2018', min: 8, mood: 'explain'},
+	{id: 'y2019', min: 6, mood: 'explain'},
+	{id: 'y2022', min: 9, mood: 'explain'},
+	{id: 'y2023', min: 6.5, mood: 'build'},
+	{id: 'y2025', min: 7, mood: 'build'},
+	{id: 'y2026', min: 9, mood: 'build'},
+	{id: 'wall', min: 7.5, mood: 'build'},
 	{id: 'outro', min: 6, mood: 'finale'},
 ];
 
 /* voice-over parts: VO.parts[id] = [srcStart, srcEnd] seconds in the ElevenLabs file */
 export const VO_PARTS = VO.parts as unknown as Record<string, [number, number]>;
 export const VO_LEAD = 4; // frames after scene start
+export const leadOf = (id: string) => (id === 'wall' ? 40 : VO_LEAD); // the wall builds before the voice starts
 const PAD = 14; // frames after the voice ends before the next scene
 
 export const SCENE_T = (() => {
@@ -39,7 +41,7 @@ export const SCENE_T = (() => {
 		const vo = p ? Math.ceil((p[1] - p[0]) * FPS) : 0;
 		const extra = s.id === 'outro' ? 80 : 0;
 		// scenes without a placed voice part keep their min length
-		const dur = Math.max(Math.round(s.min * FPS), VO_LEAD + vo + PAD + extra);
+		const dur = Math.max(Math.round(s.min * FPS), leadOf(s.id) + vo + PAD + extra);
 		const r = {...s, start: at, dur, vo};
 		at += dur;
 		return r;

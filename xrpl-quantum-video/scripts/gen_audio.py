@@ -252,27 +252,36 @@ for i, s in enumerate(SC):
         sfx(whoosh(0.7), t0 - 0.25, gain=0.35)
     sid = s['id']
     d = s['dur']
+    at = lambda fr: t0 + fr / 30
     if sid == 'hook':
         music(kick(), 0.05, gain=0.5); sfx(boom(2.2), 0.05, gain=0.22, send=0.4)
-        sfx(stamp(), t0 + d * 0.42, gain=0.3, send=0.3)
-        sfx(ticks(d * 0.3, 20, 34, 84, 96), t0 + d * 0.66, gain=0.3)
+        sfx(stamp(), at(94), gain=0.3, send=0.3)
+    if sid == 'others':
+        sfx(ticks(1.1, 12, 30, 84, 96), at(8), gain=0.35)
+        sfx(alert(), at(2), gain=0.15, send=0.25)
+        sfx(ticks(1.0, 20, 34, 84, 96), at(182), gain=0.3)
     if sid == 'rewind':
         sfx(glitch(0.35), t0, gain=0.35)
         sfx(downlifter(d - 0.4), t0 + 0.1, gain=0.25, send=0.3)
         sfx(ticks(d - 0.5, 34, 12, 100, 80), t0 + 0.15, gain=0.35)
         sfx(boom(2.0), t0 + d - 10 / 30, gain=0.25, send=0.5)
     if sid.startswith('y'):
-        sfx(stamp(), t0 + 0.1, gain=0.25, send=0.3)
-        if sid in ('y2122', 'y2025', 'y2026'):
-            sfx(stamp(), t0 + d * 0.72, gain=0.35, send=0.3)
+        sfx(stamp(), t0 + 0.1, gain=0.22, send=0.3)
+    if sid == 'y2018': sfx(stamp(), at(142), gain=0.25, send=0.3)
+    if sid == 'y2019': sfx(whoosh(0.6), at(112), gain=0.25); sfx(stamp(), at(157), gain=0.25)
+    if sid == 'y2022': sfx(whoosh(0.8), at(205), gain=0.2); sfx(stamp(), at(378), gain=0.4, send=0.3)
+    if sid == 'y2023': sfx(stamp(), at(102), gain=0.3, send=0.3)
+    if sid == 'y2025': sfx(ticks(1.6, 10, 26, 84, 100), at(170), gain=0.3)
+    if sid == 'y2026': sfx(whoosh(1.2), at(206), gain=0.25); sfx(stamp(), at(248), gain=0.35, send=0.3)
     if sid == 'wall':
         sfx(ticks(1.6, 18, 34, 88, 100), t0 + 0.05, gain=0.35)
-        sfx(boom(2.0), t0 + 50 / 30, gain=0.2, send=0.5)
+        sfx(boom(2.0), at(42), gain=0.2, send=0.5)
+        sfx(stamp(), at(130), gain=0.4, send=0.3)
     if sid == 'outro':
-        sfx(stamp(), t0 + 26 / 30, gain=0.3)
-        sfx(reverse_swell(1.0), t0 + 44 / 30 - 1.0, gain=0.25)
-        sfx(boom(4.0), t0 + 44 / 30, gain=0.3, send=0.7)
-        music(kick(), t0 + 44 / 30, gain=0.5)
+        sfx(stamp(), at(74), gain=0.3)
+        sfx(reverse_swell(1.0), at(148) - 1.0, gain=0.25)
+        sfx(boom(4.0), at(148), gain=0.3, send=0.7)
+        music(kick(), at(148), gain=0.5)
 
 # ------------------------------------------------------------------ mix
 def reverb(x, secs=2.6):

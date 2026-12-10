@@ -25,8 +25,8 @@ const Background: React.FC<{frame: number}> = ({frame}) => {
 
 /* ---------------------------------------------------------------- year rail (the running timeline) */
 const YEARS = [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026];
-const TARGET: Record<string, number> = {y2018: 2018, y2019: 2019, y2122: 2021.5, y2324: 2023.5, y2025: 2025, y2026: 2026, wall: 2026};
-const LIT: Record<string, number[]> = {y2018: [2018], y2019: [2019], y2122: [2021, 2022], y2324: [2023, 2024], y2025: [2025], y2026: [2026]};
+const TARGET: Record<string, number> = {y2018: 2018, y2019: 2019, y2022: 2022, y2023: 2023, y2025: 2025, y2026: 2026, wall: 2026};
+const LIT: Record<string, number[]> = {y2018: [2018], y2019: [2019], y2022: [2022], y2023: [2023], y2025: [2025], y2026: [2026]};
 
 const railPos = (frame: number) => {
 	const i = sceneAt(frame);
@@ -42,7 +42,7 @@ const railPos = (frame: number) => {
 const Header: React.FC<{frame: number}> = ({frame}) => {
 	const i = sceneAt(frame);
 	const s = SCENE_T[i];
-	const first = SCENE_T[1].start;
+	const first = SCENE_T[2].start;
 	const last = SCENE_T[SCENE_T.length - 1].start;
 	const k = easeOut(range(frame, first - 10, first + 10)) * (1 - range(frame, last - 6, last + 14));
 	if (k <= 0) return null;
@@ -85,7 +85,7 @@ const Scenes: React.FC<{frame: number}> = ({frame}) => (
 			const C_ = SCENE_COMPONENTS[s.id];
 			const isFirst = i === 0;
 			const isLast = i === SCENE_T.length - 1;
-			const kin = isFirst || s.id === 'rewind' ? 1 : easeOutBack(clamp01(f / 18), 1.1);
+			const kin = isFirst || s.id === 'rewind' || s.id === 'others' ? 1 : easeOutBack(clamp01(f / 18), 1.1);
 			const kout = isLast || s.id === 'hook' ? 0 : easeIn(range(f, s.dur - 12, s.dur));
 			const fadeOut = s.id === 'hook' ? 1 - range(f, s.dur - 6, s.dur) : 1;
 			return (
