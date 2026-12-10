@@ -1,0 +1,67 @@
+{
+  "fps": 30,
+  "duration": 73.7,
+  "scenes": [
+    {
+      "id": "hook",
+      "mood": "tension",
+      "start": 0,
+      "dur": 5.5
+    },
+    {
+      "id": "rewind",
+      "mood": "question",
+      "start": 5.5,
+      "dur": 3.2
+    },
+    {
+      "id": "y2018",
+      "mood": "explain",
+      "start": 8.7,
+      "dur": 9
+    },
+    {
+      "id": "y2019",
+      "mood": "explain",
+      "start": 17.7,
+      "dur": 8.5
+    },
+    {
+      "id": "y2122",
+      "mood": "explain",
+      "start": 26.2,
+      "dur": 8
+    },
+    {
+      "id": "y2324",
+      "mood": "build",
+      "start": 34.2,
+      "dur": 8
+    },
+    {
+      "id": "y2025",
+      "mood": "build",
+      "start": 42.2,
+      "dur": 9
+    },
+    {
+      "id": "y2026",
+      "mood": "build",
+      "start": 51.2,
+      "dur": 10
+    },
+    {
+      "id": "wall",
+      "mood": "build",
+      "start": 61.2,
+      "dur": 6.5
+    },
+    {
+      "id": "outro",
+      "mood": "finale",
+      "start": 67.7,
+      "dur": 6
+    }
+  ],
+  "vo": []
+}

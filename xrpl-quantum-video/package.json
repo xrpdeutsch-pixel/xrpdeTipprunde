@@ -1,0 +1,22 @@
+{
+  "name": "xrpl-quantum-video",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio",
+    "audio": "node scripts/dump-cues.mjs && python3 scripts/gen_audio.py",
+    "render": "remotion render XrplQuantum out/xrpl-quantum-4k.mp4 --scale=2",
+    "render:hd": "remotion render XrplQuantum out/xrpl-quantum-1080x1920.mp4"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.548",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.548"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.32",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  }
+}
