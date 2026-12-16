@@ -1,0 +1,3 @@
+#!/bin/bash
+# usage: scripts/stills.sh 50 140 ...
+for f in "$@"; do npx remotion still IstXrpTot out/stills/f$f.jpg --frame=$f --log=error; done
