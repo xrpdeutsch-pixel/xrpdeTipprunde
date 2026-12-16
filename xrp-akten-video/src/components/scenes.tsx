@@ -7,7 +7,7 @@ import {Chip, Pop, Small, Stamp} from './ui';
 type P = {f: number; dur: number};
 
 const Area: React.FC<{children: React.ReactNode}> = ({children}) => (
-	<div style={{position: 'absolute', left: 56, right: 56, top: 290, bottom: 130, display: 'flex', flexDirection: 'column', justifyContent: 'center'}}>
+	<div style={{position: 'absolute', left: 56, right: 56, top: 120, bottom: 110, display: 'flex', flexDirection: 'column', justifyContent: 'center'}}>
 		<div>{children}</div>
 	</div>
 );
@@ -28,18 +28,11 @@ const Paper: React.FC<{f: number; d: Doc; zoomAt: number; boxH?: number}> = ({f,
 	const ar = d.w / d.h;
 	const bw = Math.min(BW, boxH * ar);
 	const bh = bw / ar;
-	const z = easeInOut(range(f, zoomAt, zoomAt + 36));
-	const sc = lerp(1, 1.9, z);
-	const ox = (BW - bw) / 2;
-	const oy = (boxH - bh) / 2;
-	const fx = d.fx * bw * sc;
-	const fy = d.fy * bh * sc;
-	const tx = lerp(ox, Math.max(BW - bw * sc, Math.min(0, BW / 2 - fx)), z);
-	const ty = lerp(oy, Math.max(boxH - bh * sc, Math.min(0, boxH / 2 - fy)), z);
+	const z = easeInOut(range(f, zoomAt, zoomAt + 120));
 	const land = clamp01(f / 14);
 	return (
-		<div style={{position: 'relative', width: BW, height: boxH, overflow: 'hidden', borderRadius: 18, opacity: clamp01(land * 2), transform: `translateY(${(1 - easeOutBack(land, 1.2)) * 120}px) rotate(${lerp(-6, -1.2, easeOut(land))}deg) scale(${lerp(1.15, 1, easeOut(land))})`, boxShadow: '0 40px 90px rgba(0,0,0,0.7)'}}>
-			<div style={{position: 'absolute', left: 0, top: 0, width: bw, height: bh, transform: `translate(${tx}px, ${ty}px) scale(${sc})`, transformOrigin: '0 0'}}>
+		<div style={{width: BW, height: bh, display: 'flex', justifyContent: 'center'}}>
+			<div style={{width: bw, height: bh, borderRadius: 12, overflow: 'hidden', opacity: clamp01(land * 2), transform: `translateY(${(1 - easeOutBack(land, 1.2)) * 120}px) rotate(${lerp(-6, -1, easeOut(land))}deg) scale(${lerp(1.12, 1, easeOut(land)) * lerp(1, 1.04, z)})`, boxShadow: '0 40px 90px rgba(0,0,0,0.7)'}}>
 				<Img src={staticFile('img/' + d.img)} style={{width: bw, height: bh, display: 'block'}} />
 			</div>
 		</div>
@@ -134,18 +127,19 @@ const FileScene: React.FC<P & {id: string}> = ({f, dur, id}) => {
 				<Pop f={f} at={4} from="left">
 					<Chip style={{fontSize: 30}}>{fd.year}</Chip>
 				</Pop>
+				<div style={{flex: 1}} />
+				<div style={{marginTop: 30, marginRight: 6}}>
+					<Stamp text={fd.word} k={ks} color={col} size={64} rot={-6} />
+				</div>
 			</div>
 			<Pop f={f} at={6}>
-				<div style={{fontFamily: F.display, fontSize: 120, lineHeight: 1, color: C.text, marginTop: 18}}>{fd.who}</div>
+				<div style={{fontFamily: F.display, fontSize: 110, lineHeight: 1, color: C.text, marginTop: 18}}>{fd.who}</div>
 				<div style={{fontFamily: F.sans, fontWeight: 700, fontSize: 32, color: C.dim, marginTop: 8}}>{fd.what}</div>
 			</Pop>
 			<div style={{marginTop: 30, position: 'relative'}}>
-				<Paper f={f - 8} d={DOCS[id]} zoomAt={dur * 0.22} boxH={540} />
-				<div style={{position: 'absolute', right: 20, bottom: 30}}>
-					<Stamp text={fd.word} k={ks} color={col} size={84} rot={-7} />
-				</div>
+				<Paper f={f - 8} d={DOCS[id]} zoomAt={dur * 0.22} boxH={620} />
 			</div>
-			<div style={{marginTop: 30, minHeight: 130}}>
+			<div style={{marginTop: 50, minHeight: 120}}>
 				<div style={{fontFamily: F.sans, fontWeight: 900, fontSize: 44, lineHeight: 1.2, color: C.text, opacity: clamp01((f - tLine) / 10), transform: `translateY(${(1 - easeOut(clamp01((f - tLine) / 12))) * 24}px)`}}>{fd.line}</div>
 			</div>
 			<div style={{marginTop: 24}}>
@@ -160,11 +154,11 @@ const file = (id: string): React.FC<P> => (p) => <FileScene {...p} id={id} />;
 /* 0 ---------------------------------------------------------------- hook: "nobody uses XRP?" + five files slam down */
 // collage: every file stays readable (centre x, centre y, width, rotation)
 const PILE: [string, number, number, number, number][] = [
-	['doc-wef.jpg', 285, 780, 470, -4],
-	['doc-wb.jpg', 795, 770, 470, 3],
-	['doc-bis.jpg', 290, 1150, 420, 2],
-	['doc-bny.jpg', 790, 1140, 470, -3],
-	['doc-dtcc.jpg', 540, 1500, 640, -1],
+	['doc-wef.jpg', 40, 420, 480, -2],
+	['doc-wb.jpg', 560, 430, 480, 2],
+	['doc-bis.jpg', 90, 840, 400, 1.5],
+	['doc-bny.jpg', 560, 845, 480, -1.5],
+	['doc-dtcc.jpg', 190, 1255, 700, -1],
 ];
 export const Hook: React.FC<P> = ({f, dur}) => {
 	const kQ = clamp01(f / 8);
@@ -173,7 +167,7 @@ export const Hook: React.FC<P> = ({f, dur}) => {
 	const kTxt = clamp01((f - (t0 + 5 * step + 10)) / 10);
 	return (
 		<div style={{position: 'absolute', inset: 0}}>
-			<div style={{position: 'absolute', left: 0, right: 0, top: 170, textAlign: 'center', opacity: kQ, transform: `scale(${1.25 - 0.25 * easeOutBack(kQ)})`}}>
+			<div style={{position: 'absolute', left: 0, right: 0, top: 130, textAlign: 'center', opacity: kQ, transform: `scale(${1.25 - 0.25 * easeOutBack(kQ)})`}}>
 				<div style={{fontFamily: F.display, fontSize: 112, lineHeight: 1, color: C.text}}>
 					„XRP WIRD<br /><span style={{color: C.red}}>NIEMAND BENUTZEN.“</span>
 				</div>
@@ -182,12 +176,12 @@ export const Hook: React.FC<P> = ({f, dur}) => {
 				const k = clamp01((f - t0 - i * step) / 16);
 				const e = easeOutBack(k, 1.2);
 				return (
-					<div key={i} style={{position: 'absolute', left: x - w / 2, top: y - 150, width: w, opacity: clamp01(k * 2), transform: `translateY(${(1 - e) * 140}px) scale(${lerp(1.25, 1, easeOut(k))}) rotate(${r + (1 - easeOut(k)) * 8}deg)`, boxShadow: '0 24px 60px rgba(0,0,0,0.75)', borderRadius: 8, overflow: 'hidden', zIndex: i}}>
+					<div key={i} style={{position: 'absolute', left: x, top: y, width: w, opacity: clamp01(k * 2), transform: `translateY(${(1 - e) * 140}px) scale(${lerp(1.25, 1, easeOut(k))}) rotate(${r + (1 - easeOut(k)) * 8}deg)`, boxShadow: '0 24px 60px rgba(0,0,0,0.75)', borderRadius: 8, overflow: 'hidden', zIndex: i}}>
 						<Img src={staticFile('img/' + img)} style={{width: '100%', display: 'block'}} />
 					</div>
 				);
 			})}
-			<div style={{position: 'absolute', left: 50, right: 50, bottom: 110, textAlign: 'center', opacity: kTxt, transform: `translateY(${(1 - easeOut(kTxt)) * 30}px)`, zIndex: 10}}>
+			<div style={{position: 'absolute', left: 50, right: 50, bottom: 90, textAlign: 'center', opacity: kTxt, transform: `translateY(${(1 - easeOut(kTxt)) * 30}px)`, zIndex: 10}}>
 				<div style={{display: 'inline-block', background: 'rgba(5,7,11,0.92)', border: `2px solid ${C.gold}`, borderRadius: 20, padding: '20px 34px', boxShadow: `0 0 50px ${C.gold}33`}}>
 					<div style={{fontFamily: F.sans, fontWeight: 900, fontSize: 54, color: C.text}}>Dann erklär mal <span style={{color: C.gold}}>diese 5 Akten.</span></div>
 				</div>
@@ -209,7 +203,7 @@ export const Ladder: React.FC<P> = ({f, dur}) => {
 	const step = Math.min(22, (dur * 0.55) / LADDER.length);
 	const kT = clamp01((f - 12 - LADDER.length * step) / 10);
 	return (
-		<div style={{position: 'absolute', left: 60, right: 60, top: 200, bottom: 160}}>
+		<div style={{position: 'absolute', left: 60, right: 60, top: 150, bottom: 160}}>
 			<Pop f={f} at={0}>
 				<div style={{fontFamily: F.display, fontSize: 96, color: C.text, textAlign: 'center', lineHeight: 1}}>SCHRITT FÜR <span style={{color: C.gold}}>SCHRITT</span></div>
 			</Pop>
@@ -229,7 +223,7 @@ export const Ladder: React.FC<P> = ({f, dur}) => {
 						</div>
 					);
 				})}
-				<div style={{position: 'absolute', right: 0, bottom: 20, width: 360, textAlign: 'right', opacity: kT}}>
+				<div style={{position: 'absolute', right: 0, bottom: 20, width: 420, textAlign: 'right', opacity: kT}}>
 					<div style={{fontFamily: F.sans, fontWeight: 900, fontSize: 44, color: C.text, lineHeight: 1.15}}>Von der Fußnote<br /><span style={{color: C.green}}>zur Infrastruktur.</span></div>
 				</div>
 			</div>

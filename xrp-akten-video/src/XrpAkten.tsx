@@ -96,7 +96,6 @@ export const XrpAkten: React.FC = () => {
 	return (
 		<AbsoluteFill style={{background: C.bg0, opacity: fade}}>
 			<Background frame={frame} />
-			<Header frame={frame} />
 			<Scenes frame={frame} />
 			<Vignette />
 			<Grain frame={frame} />
