@@ -256,8 +256,8 @@ for i, s in enumerate(SC):
     if sid == 'hook':
         music(kick(), 0.05, gain=0.5); sfx(boom(2.2), 0.05, gain=0.22, send=0.4)
         for i in range(5):
-            sfx(stamp(), t0 + d * 0.32 + (i * 7 + 6) / 30, gain=0.22, send=0.2)
-        sfx(stamp(), t0 + d * 0.62, gain=0.25)
+            sfx(stamp(), t0 + (30 + i * 20 + 8) / 30, gain=0.2, send=0.2)
+        sfx(stamp(), t0 + 140 / 30, gain=0.25)
     if sid in ('wef', 'wb', 'bis', 'bny', 'dtcc'):
         sfx(whoosh(0.6), at(6), gain=0.25)
         sfx(ticks(0.8, 14, 30, 84, 96), t0 + d * 0.22, gain=0.2)

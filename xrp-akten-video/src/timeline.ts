@@ -15,7 +15,7 @@ export const easeOutBack = (t: number, s = 1.7) => 1 + (s + 1) * Math.pow(t - 1,
 /* Scenes in order. min = minimum length in seconds (used until the voice-over is placed). */
 export type Mood = 'tension' | 'explain' | 'build' | 'question' | 'finale';
 export const SCENES: {id: string; min: number; mood: Mood}[] = [
-	{id: 'hook', min: 5, mood: 'tension'},
+	{id: 'hook', min: 7, mood: 'tension'},
 	{id: 'wef', min: 9, mood: 'explain'},
 	{id: 'wb', min: 9, mood: 'explain'},
 	{id: 'bis', min: 10, mood: 'build'},

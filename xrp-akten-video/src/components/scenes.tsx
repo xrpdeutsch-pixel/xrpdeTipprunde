@@ -158,39 +158,38 @@ const FileScene: React.FC<P & {id: string}> = ({f, dur, id}) => {
 const file = (id: string): React.FC<P> => (p) => <FileScene {...p} id={id} />;
 
 /* 0 ---------------------------------------------------------------- hook: "nobody uses XRP?" + five files slam down */
-const PILE: [string, number, number, number][] = [
-	['doc-wef.jpg', -150, -40, -9],
-	['doc-wb.jpg', 140, -10, 7],
-	['doc-bis.jpg', -110, 40, -4],
-	['doc-bny.jpg', 120, 70, 5],
-	['doc-dtcc.jpg', 0, 120, -2],
+// collage: every file stays readable (centre x, centre y, width, rotation)
+const PILE: [string, number, number, number, number][] = [
+	['doc-wef.jpg', 285, 780, 470, -4],
+	['doc-wb.jpg', 795, 770, 470, 3],
+	['doc-bis.jpg', 290, 1150, 420, 2],
+	['doc-bny.jpg', 790, 1140, 470, -3],
+	['doc-dtcc.jpg', 540, 1500, 640, -1],
 ];
 export const Hook: React.FC<P> = ({f, dur}) => {
 	const kQ = clamp01(f / 8);
-	const t0 = dur * 0.32;
-	const kTxt = clamp01((f - dur * 0.62) / 10);
+	const t0 = 30;
+	const step = 20;
+	const kTxt = clamp01((f - (t0 + 5 * step + 10)) / 10);
 	return (
 		<div style={{position: 'absolute', inset: 0}}>
-			<div style={{position: 'absolute', left: 0, right: 0, top: 230, textAlign: 'center', opacity: kQ, transform: `scale(${1.25 - 0.25 * easeOutBack(kQ)})`}}>
-				<div style={{fontFamily: F.display, fontSize: 150, lineHeight: 0.95, color: C.text}}>
-					XRP BENUTZT<br /><span style={{color: C.red}}>NIEMAND?</span>
+			<div style={{position: 'absolute', left: 0, right: 0, top: 170, textAlign: 'center', opacity: kQ, transform: `scale(${1.25 - 0.25 * easeOutBack(kQ)})`}}>
+				<div style={{fontFamily: F.display, fontSize: 112, lineHeight: 1, color: C.text}}>
+					„XRP WIRD<br /><span style={{color: C.red}}>NIEMAND BENUTZEN.“</span>
 				</div>
 			</div>
-			<div style={{position: 'absolute', left: 540, top: 1060}}>
-				{PILE.map(([img, x, y, r], i) => {
-					const at = t0 + i * 7;
-					const k = clamp01((f - at) / 7);
-					const e = easeIn(k);
-					return (
-						<div key={i} style={{position: 'absolute', left: x - 330, top: y - 230, width: 660, opacity: k > 0 ? 1 : 0, transform: `scale(${lerp(2.2, 1, e)}) rotate(${r + (1 - e) * 10}deg)`, boxShadow: '0 30px 70px rgba(0,0,0,0.75)', borderRadius: 10, overflow: 'hidden'}}>
-							<Img src={staticFile('img/' + img)} style={{width: '100%', display: 'block'}} />
-						</div>
-					);
-				})}
-			</div>
-			<div style={{position: 'absolute', left: 50, right: 50, bottom: 150, textAlign: 'center', opacity: kTxt, transform: `translateY(${(1 - easeOut(kTxt)) * 30}px)`}}>
-				<div style={{display: 'inline-block', background: 'rgba(5,7,11,0.9)', border: `2px solid ${C.gold}`, borderRadius: 20, padding: '20px 34px', boxShadow: `0 0 50px ${C.gold}33`}}>
-					<div style={{fontFamily: F.sans, fontWeight: 900, fontSize: 56, color: C.text}}>Dann erklär mal <span style={{color: C.gold}}>diese 5 Akten.</span></div>
+			{PILE.map(([img, x, y, w, r], i) => {
+				const k = clamp01((f - t0 - i * step) / 16);
+				const e = easeOutBack(k, 1.2);
+				return (
+					<div key={i} style={{position: 'absolute', left: x - w / 2, top: y - 150, width: w, opacity: clamp01(k * 2), transform: `translateY(${(1 - e) * 140}px) scale(${lerp(1.25, 1, easeOut(k))}) rotate(${r + (1 - easeOut(k)) * 8}deg)`, boxShadow: '0 24px 60px rgba(0,0,0,0.75)', borderRadius: 8, overflow: 'hidden', zIndex: i}}>
+						<Img src={staticFile('img/' + img)} style={{width: '100%', display: 'block'}} />
+					</div>
+				);
+			})}
+			<div style={{position: 'absolute', left: 50, right: 50, bottom: 110, textAlign: 'center', opacity: kTxt, transform: `translateY(${(1 - easeOut(kTxt)) * 30}px)`, zIndex: 10}}>
+				<div style={{display: 'inline-block', background: 'rgba(5,7,11,0.92)', border: `2px solid ${C.gold}`, borderRadius: 20, padding: '20px 34px', boxShadow: `0 0 50px ${C.gold}33`}}>
+					<div style={{fontFamily: F.sans, fontWeight: 900, fontSize: 54, color: C.text}}>Dann erklär mal <span style={{color: C.gold}}>diese 5 Akten.</span></div>
 				</div>
 			</div>
 		</div>
@@ -246,8 +245,8 @@ export const Outro: React.FC<P> = ({f}) => {
 	return (
 		<div style={{position: 'absolute', inset: 0}}>
 			<div style={{position: 'absolute', left: 0, right: 0, top: 500, textAlign: 'center'}}>
-				<div style={{fontFamily: F.display, fontSize: 120, lineHeight: 1, color: C.dim, opacity: k1}}>
-					NIEMAND BENUTZT XRP?
+				<div style={{fontFamily: F.display, fontSize: 104, lineHeight: 1, color: C.dim, opacity: k1}}>
+					NIEMAND WIRD XRP BENUTZEN?
 				</div>
 				<div style={{fontFamily: F.display, fontSize: 132, lineHeight: 1.02, color: C.gold, marginTop: 70, opacity: k2, transform: `scale(${0.85 + 0.15 * easeOutBack(k2, 2)})`, textShadow: `0 0 60px ${C.gold}55`, padding: '0 40px'}}>
 					DIE INSTITUTIONEN SEHEN DAS ANDERS.

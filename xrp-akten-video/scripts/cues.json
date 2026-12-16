@@ -1,53 +1,53 @@
 {
   "fps": 30,
-  "duration": 66,
+  "duration": 68,
   "scenes": [
     {
       "id": "hook",
       "mood": "tension",
       "start": 0,
-      "dur": 5
+      "dur": 7
     },
     {
       "id": "wef",
       "mood": "explain",
-      "start": 5,
+      "start": 7,
       "dur": 9
     },
     {
       "id": "wb",
       "mood": "explain",
-      "start": 14,
+      "start": 16,
       "dur": 9
     },
     {
       "id": "bis",
       "mood": "build",
-      "start": 23,
+      "start": 25,
       "dur": 10
     },
     {
       "id": "bny",
       "mood": "build",
-      "start": 33,
+      "start": 35,
       "dur": 10
     },
     {
       "id": "dtcc",
       "mood": "build",
-      "start": 43,
+      "start": 45,
       "dur": 10
     },
     {
       "id": "ladder",
       "mood": "build",
-      "start": 53,
+      "start": 55,
       "dur": 7
     },
     {
       "id": "outro",
       "mood": "finale",
-      "start": 60,
+      "start": 62,
       "dur": 6
     }
   ],
