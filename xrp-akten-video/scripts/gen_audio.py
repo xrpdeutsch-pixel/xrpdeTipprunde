@@ -253,22 +253,22 @@ for i, s in enumerate(SC):
     sid = s['id']
     d = s['dur']
     at = lambda fr: t0 + fr / 30
+    STAMP = {'wef': 130, 'wb': 143, 'bis': 165, 'bny': 225, 'dtcc': 255}
     if sid == 'hook':
         music(kick(), 0.05, gain=0.5); sfx(boom(2.2), 0.05, gain=0.22, send=0.4)
         for i in range(5):
-            sfx(stamp(), t0 + (30 + i * 20 + 8) / 30, gain=0.2, send=0.2)
-        sfx(stamp(), t0 + 140 / 30, gain=0.25)
-    if sid in ('wef', 'wb', 'bis', 'bny', 'dtcc'):
+            sfx(stamp(), at(16 + i * 16 + 8), gain=0.18, send=0.2)
+        sfx(stamp(), at(86), gain=0.25)
+    if sid in STAMP:
         sfx(whoosh(0.6), at(6), gain=0.25)
-        sfx(ticks(0.8, 14, 30, 84, 96), t0 + d * 0.22, gain=0.2)
-        sfx(stamp(), t0 + d * 0.82 + 0.1, gain=0.4, send=0.35)
+        sfx(stamp(), at(STAMP[sid]) + 0.1, gain=0.4, send=0.35)
     if sid == 'ladder':
-        for i in range(5): sfx(stamp(), at(14 + i * 22), gain=0.18 + i * 0.04, send=0.3)
+        for i in range(5): sfx(stamp(), at(4 + i * 24), gain=0.18 + i * 0.04, send=0.3)
     if sid == 'outro':
         sfx(stamp(), at(4), gain=0.3)
-        sfx(reverse_swell(1.0), at(50) - 1.0, gain=0.25)
-        sfx(boom(4.0), at(50), gain=0.3, send=0.7)
-        music(kick(), at(50), gain=0.5)
+        sfx(reverse_swell(1.0), at(72) - 1.0, gain=0.25)
+        sfx(boom(4.0), at(72), gain=0.3, send=0.7)
+        music(kick(), at(72), gain=0.5)
 
 # ------------------------------------------------------------------ mix
 def reverb(x, secs=2.6):

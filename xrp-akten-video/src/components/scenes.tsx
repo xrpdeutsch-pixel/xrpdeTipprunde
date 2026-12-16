@@ -65,6 +65,9 @@ const Flow: React.FC<{f: number; at: number; items: {t: string; sub?: string; c?
 );
 
 type FileDef = {
+	tl: number;
+	tf: number;
+	ts: number;
 	n: number;
 	who: React.ReactNode;
 	what: string;
@@ -77,18 +80,21 @@ type FileDef = {
 };
 const FILES: Record<string, FileDef> = {
 	wef: {
+		tl: 92, tf: 200, ts: 130,
 		n: 1, who: 'Weltwirtschaftsforum', what: 'Bericht „Crypto, What Is It Good For?“', year: '2020', word: 'ERWÄHNT',
 		line: <>XRP liefert Banken <span style={{color: C.gold}}>Liquidität auf Abruf</span>, ohne vorfinanzierte Konten im Ausland.</>,
 		flow: [{t: 'Bank A'}, {t: 'XRP', sub: 'Liquidität', c: C.gold}, {t: 'Bank B'}],
 		src: 'WEF, „Crypto, What Is It Good For?“, 2020, S. 7',
 	},
 	wb: {
+		tl: 71, tf: 205, ts: 143,
 		n: 2, who: 'Weltbank', what: 'Bericht zu digitalen Zentralbankwährungen', year: '2021', word: 'ERKLÄRT',
 		line: <>XRP als <span style={{color: C.gold}}>Brücke zwischen zwei Währungen</span>. Abwicklung in rund 4 Sekunden.</>,
 		flow: [{t: 'EUR'}, {t: 'XRP', sub: '≈ 4 Sek.', c: C.gold}, {t: 'USD'}],
 		src: 'World Bank, „CBDCs for Cross-Border Payments“, S. 31',
 	},
 	bis: {
+		tl: 130, tf: 220, ts: 165,
 		n: 3, who: 'BIZ', what: 'Bank der Zentralbanken · Arbeitspapier Nr. 1374', year: '2026', word: 'GETESTET',
 		line: <>Offizielle Statistiken <span style={{color: C.green}}>fälschungssicher</span> auf dem XRP Ledger verankert.</>,
 		flow: [{t: 'Statistik'}, {t: 'Fingerabdruck', sub: 'Hash', c: XC.violet}, {t: 'XRP Ledger', c: C.green}],
@@ -96,6 +102,7 @@ const FILES: Record<string, FileDef> = {
 		color: C.green,
 	},
 	bny: {
+		tl: 135, tf: 200, ts: 225,
 		n: 4, who: 'BNY', what: 'Älteste Bank der USA · Ausbau der Ripple-Partnerschaft', year: 'Okt. 2026', word: 'VERWAHRT',
 		line: <>Verwahrung von <span style={{color: C.green}}>XRP und RLUSD</span> für Institutionen. Dazu Handelsfinanzierung auf dem XRPL.</>,
 		flow: [{t: 'XRP', c: C.green}, {t: 'RLUSD', c: C.green}, {t: 'Trade Finance', sub: 'Pilot', c: XC.cyan}],
@@ -103,6 +110,7 @@ const FILES: Record<string, FileDef> = {
 		color: C.green,
 	},
 	dtcc: {
+		tl: 160, tf: 90, ts: 255,
 		n: 5, who: 'DTCC', what: 'Das Herz der US-Wertpapierabwicklung', year: '2026', word: 'ANGESCHLOSSEN',
 		line: <>Ripples Broker <span style={{color: C.green}}>Hidden Road</span> ist dort mit eigenen Konten aktiv.</>,
 		flow: [{t: 'Wall Street'}, {t: 'DTCC', c: C.gold}, {t: 'Ripple Prime', sub: 'Hidden Road', c: C.green}],
@@ -114,9 +122,9 @@ const FILES: Record<string, FileDef> = {
 const FileScene: React.FC<P & {id: string}> = ({f, dur, id}) => {
 	const fd = FILES[id];
 	const col = fd.color ?? C.gold;
-	const tLine = dur * 0.5;
-	const tFlow = dur * 0.66;
-	const tStamp = dur * 0.82;
+	const tLine = fd.tl;
+	const tFlow = fd.tf;
+	const tStamp = fd.ts;
 	const ks = clamp01((f - tStamp) / 9);
 	return (
 		<Area>
@@ -162,9 +170,9 @@ const PILE: [string, number, number, number, number][] = [
 ];
 export const Hook: React.FC<P> = ({f, dur}) => {
 	const kQ = clamp01(f / 8);
-	const t0 = 30;
-	const step = 20;
-	const kTxt = clamp01((f - (t0 + 5 * step + 10)) / 10);
+	const t0 = 16;
+	const step = 16;
+	const kTxt = clamp01((f - 86) / 10);
 	return (
 		<div style={{position: 'absolute', inset: 0}}>
 			<div style={{position: 'absolute', left: 0, right: 0, top: 130, textAlign: 'center', opacity: kQ, transform: `scale(${1.25 - 0.25 * easeOutBack(kQ)})`}}>
@@ -200,8 +208,8 @@ const LADDER = [
 	{w: 'ANGESCHLOSSEN', who: 'DTCC', y: '2026'},
 ];
 export const Ladder: React.FC<P> = ({f, dur}) => {
-	const step = Math.min(22, (dur * 0.55) / LADDER.length);
-	const kT = clamp01((f - 12 - LADDER.length * step) / 10);
+	const step = 24;
+	const kT = clamp01((f - 140) / 10);
 	return (
 		<div style={{position: 'absolute', left: 60, right: 60, top: 150, bottom: 160}}>
 			<Pop f={f} at={0}>
@@ -209,7 +217,7 @@ export const Ladder: React.FC<P> = ({f, dur}) => {
 			</Pop>
 			<div style={{position: 'relative', height: 1060, marginTop: 50}}>
 				{LADDER.map((l, i) => {
-					const k = clamp01((f - 12 - i * step) / 10);
+					const k = clamp01((f - 2 - i * step) / 10);
 					const left = i * 110;
 					const bottom = i * 200;
 					const last = i === LADDER.length - 1;
@@ -234,8 +242,8 @@ export const Ladder: React.FC<P> = ({f, dur}) => {
 /* 7 ---------------------------------------------------------------- outro */
 export const Outro: React.FC<P> = ({f}) => {
 	const k1 = clamp01(f / 10);
-	const k2 = clamp01((f - 50) / 12);
-	const k3 = clamp01((f - 110) / 16);
+	const k2 = clamp01((f - 72) / 12);
+	const k3 = clamp01((f - 120) / 16);
 	return (
 		<div style={{position: 'absolute', inset: 0}}>
 			<div style={{position: 'absolute', left: 0, right: 0, top: 500, textAlign: 'center'}}>
