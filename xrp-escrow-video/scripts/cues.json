@@ -1,0 +1,49 @@
+{
+  "fps": 30,
+  "duration": 61,
+  "scenes": [
+    {
+      "id": "hook",
+      "mood": "tension",
+      "start": 0,
+      "dur": 6
+    },
+    {
+      "id": "origin",
+      "mood": "explain",
+      "start": 6,
+      "dur": 8
+    },
+    {
+      "id": "monthly",
+      "mood": "explain",
+      "start": 14,
+      "dur": 9
+    },
+    {
+      "id": "scenarios",
+      "mood": "build",
+      "start": 23,
+      "dur": 14
+    },
+    {
+      "id": "nosale",
+      "mood": "question",
+      "start": 37,
+      "dur": 8
+    },
+    {
+      "id": "fixed",
+      "mood": "build",
+      "start": 45,
+      "dur": 9
+    },
+    {
+      "id": "outro",
+      "mood": "finale",
+      "start": 54,
+      "dur": 7
+    }
+  ],
+  "vo": []
+}
