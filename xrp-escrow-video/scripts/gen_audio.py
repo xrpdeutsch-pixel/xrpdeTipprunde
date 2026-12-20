@@ -255,26 +255,26 @@ for i, s in enumerate(SC):
     at = lambda fr: t0 + fr / 30
     if sid == 'hook':
         music(kick(), 0.05, gain=0.5); sfx(boom(2.2), 0.05, gain=0.22, send=0.4)
-        sfx(stamp(), t0 + d * 0.55, gain=0.35, send=0.3)
+        sfx(stamp(), at(165), gain=0.35, send=0.3)
     if sid == 'origin':
-        sfx(downlifter(d * 0.35), t0 + d * 0.4, gain=0.18, send=0.3)
+        sfx(downlifter(1.8), at(150), gain=0.18, send=0.3)
     if sid == 'monthly':
-        sfx(stamp(), t0 + d * 0.62, gain=0.35, send=0.3)
+        sfx(stamp(), at(290), gain=0.35, send=0.3)
     if sid == 'scenarios':
-        seg = d * 0.8 / 4
-        for i in range(4):
-            sfx(riser(seg * 0.6, 300, 1400), at(20) + i * seg, gain=0.06)
-            sfx(stamp(), at(20) + i * seg + seg * 0.7, gain=0.3, send=0.3)
+        for a0, e0 in ((74, 143), (208, 299), (363, 417), (470, 546)):
+            sfx(riser((e0 - a0) / 30, 300, 1400), at(a0), gain=0.06)
+            sfx(stamp(), at(e0), gain=0.3, send=0.3)
     if sid == 'nosale':
-        sfx(whoosh(0.5), t0 + d * 0.45, gain=0.25)
-        sfx(stamp(), t0 + d * 0.65, gain=0.4, send=0.35)
+        sfx(whoosh(0.5), at(285), gain=0.25)
+        sfx(stamp(), at(310), gain=0.4, send=0.35)
     if sid == 'fixed':
-        sfx(ticks(1.1, 12, 30, 84, 96), at(6), gain=0.3)
+        sfx(stamp(), at(60), gain=0.3, send=0.3)
+        sfx(ticks(1.3, 12, 30, 84, 96), at(135), gain=0.3)
     if sid == 'outro':
         sfx(boom(3.0), at(2), gain=0.22, send=0.6)
-        sfx(reverse_swell(1.0), at(60) - 1.0, gain=0.25)
-        sfx(stamp(), at(60), gain=0.35, send=0.4)
-        music(kick(), at(60), gain=0.5)
+        sfx(reverse_swell(1.0), at(140) - 1.0, gain=0.25)
+        sfx(stamp(), at(140), gain=0.35, send=0.4)
+        music(kick(), at(140), gain=0.5)
 
 # ------------------------------------------------------------------ mix
 def reverb(x, secs=2.6):

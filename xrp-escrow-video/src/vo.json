@@ -1,1 +1,33 @@
-{"source": "audio/vo/full.mp3", "parts": {}}
+{
+  "source": "audio/vo/full.mp3",
+  "parts": {
+    "hook": [
+      0,
+      7.65
+    ],
+    "origin": [
+      8.26,
+      16.35
+    ],
+    "monthly": [
+      16.88,
+      29.0
+    ],
+    "scenarios": [
+      29.57,
+      49.53
+    ],
+    "nosale": [
+      50.04,
+      61.57
+    ],
+    "fixed": [
+      62.0,
+      72.84
+    ],
+    "outro": [
+      73.15,
+      81.24
+    ]
+  }
+}

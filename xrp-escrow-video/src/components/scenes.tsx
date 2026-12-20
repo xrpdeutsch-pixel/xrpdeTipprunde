@@ -42,7 +42,7 @@ export const Vault: React.FC<{f: number; size: number; open?: number; color?: st
 export const Hook: React.FC<P> = ({f, dur}) => {
 	const k = clamp01(f / 10);
 	const n = 30.8 + Math.sin(f * 0.9) * 0.02 * (1 - clamp01(f / 40));
-	const tQ = dur * 0.55;
+	const tQ = 165;
 	const kQ = clamp01((f - tQ) / 10);
 	const shake = f > tQ && f < tQ + 8 ? Math.sin(f * 7) * 8 * (1 - (f - tQ) / 8) : 0;
 	return (
@@ -65,9 +65,9 @@ export const Hook: React.FC<P> = ({f, dur}) => {
 
 /* 1 ---------------------------------------------------------------- 2017: 55 bn locked -> 30.8 bn today */
 export const Origin: React.FC<P> = ({f, dur}) => {
-	const drain = easeInOut(range(f, dur * 0.4, dur * 0.75));
+	const drain = easeInOut(range(f, 150, 200));
 	const n = lerp(55, 30.8, drain);
-	const k2 = clamp01((f - dur * 0.75) / 10);
+	const k2 = clamp01((f - 200) / 10);
 	return (
 		<Area>
 			<Pop f={f} at={0} from="left">
@@ -130,17 +130,17 @@ export const Monthly: React.FC<P> = ({f, dur}) => {
 					<div style={{fontFamily: F.sans, fontWeight: 900, fontSize: 32, color: C.gold}}>Ripple</div>
 				</div>
 				<div style={{position: 'absolute', left: 0, right: 0, top: 0, display: 'flex', justifyContent: 'space-between'}}>
-					<div style={{opacity: kTxt(20)}}>
+					<div style={{opacity: kTxt(75)}}>
 						<div style={{fontFamily: F.display, fontSize: 84, color: C.text, lineHeight: 1}}>1 MRD</div>
 						<div style={{fontFamily: F.sans, fontWeight: 800, fontSize: 30, color: C.dim}}>werden frei</div>
 					</div>
-					<div style={{opacity: kTxt(dur * 0.35), textAlign: 'right'}}>
+					<div style={{opacity: kTxt(134), textAlign: 'right'}}>
 						<div style={{fontFamily: F.display, fontSize: 84, color: XC.cyan, lineHeight: 1}}>~700 M</div>
 						<div style={{fontFamily: F.sans, fontWeight: 800, fontSize: 30, color: C.dim}}>gehen zurück</div>
 					</div>
 				</div>
 			</div>
-			<div style={{textAlign: 'center', opacity: kTxt(dur * 0.62), transform: `scale(${0.85 + 0.15 * easeOutBack(kTxt(dur * 0.62))})`}}>
+			<div style={{textAlign: 'center', opacity: kTxt(290), transform: `scale(${0.85 + 0.15 * easeOutBack(kTxt(290))})`}}>
 				<div style={{display: 'inline-block', border: `3px solid ${C.gold}`, borderRadius: 22, padding: '18px 36px', background: 'rgba(5,7,11,0.9)', boxShadow: `0 0 50px ${C.gold}33`}}>
 					<div style={{fontFamily: F.mono, fontWeight: 800, fontSize: 28, color: C.dim}}>NETTO</div>
 					<div style={{fontFamily: F.display, fontSize: 110, color: C.gold, lineHeight: 1}}>~300 MIO / MONAT</div>
@@ -158,7 +158,8 @@ export const Scenarios: React.FC<P> = ({f, dur}) => {
 	const x = (y: number) => ((y - Y0) / (Y1 - Y0)) * W;
 	// lanes shown in the order of the script: 200 m, 300 m, 500 m, 1 bn
 	const order = [3, 2, 1, 0];
-	const seg = (dur * 0.8) / 4;
+	const AT = [74, 208, 363, 470];
+	const END = [143, 299, 417, 546];
 	return (
 		<Area>
 			<Pop f={f} at={0}>
@@ -177,8 +178,8 @@ export const Scenarios: React.FC<P> = ({f, dur}) => {
 			<div style={{display: 'flex', flexDirection: 'column', gap: 26}}>
 				{order.map((si, li) => {
 					const s = SCEN[si];
-					const at = 20 + li * seg;
-					const k = easeInOut(clamp01((f - at) / (seg * 0.7)));
+					const at = AT[li];
+					const k = easeInOut(clamp01((f - at) / (END[li] - at)));
 					const end = START + s.months / 12;
 					const kIn = clamp01((f - at + 6) / 10);
 					const done = k > 0.99;
@@ -194,7 +195,7 @@ export const Scenarios: React.FC<P> = ({f, dur}) => {
 							<div style={{position: 'relative', height: 74, marginTop: 10}}>
 								<div style={{position: 'absolute', left: 0, right: 0, top: 22, height: 30, borderRadius: 15, background: 'rgba(255,255,255,0.06)'}} />
 								<div style={{position: 'absolute', left: x(START), top: s.now ? 16 : 22, height: s.now ? 42 : 30, width: (x(end) - x(START)) * k, borderRadius: 21, background: `linear-gradient(90deg, ${s.color}88, ${s.color})`, boxShadow: `0 0 ${s.now ? 40 : 20}px ${s.color}66`}} />
-								{x(end) + 240 > W ? <div style={{position: 'absolute', left: 0, right: 0, top: 70, textAlign: 'right', fontFamily: F.sans, fontWeight: 900, fontSize: 40, color: C.text, opacity: done ? 1 : 0}}>{s.date}</div> : <div style={{position: 'absolute', left: x(START) + (x(end) - x(START)) * k + 14, top: 6, fontFamily: F.sans, fontWeight: 900, fontSize: 40, color: C.text, opacity: done ? 1 : 0, whiteSpace: 'nowrap'}}>{s.date}</div>}
+								{x(end) + 240 > W ? <div style={{position: 'absolute', right: W - x(end) + 18, top: 20, fontFamily: F.sans, fontWeight: 900, fontSize: 30, color: C.bg0, opacity: done ? 1 : 0, whiteSpace: 'nowrap'}}>{s.date}</div> : <div style={{position: 'absolute', left: x(START) + (x(end) - x(START)) * k + 14, top: 6, fontFamily: F.sans, fontWeight: 900, fontSize: 40, color: C.text, opacity: done ? 1 : 0, whiteSpace: 'nowrap'}}>{s.date}</div>}
 							</div>
 						</div>
 					);
@@ -207,8 +208,8 @@ export const Scenarios: React.FC<P> = ({f, dur}) => {
 
 /* 4 ---------------------------------------------------------------- release is not a sale */
 export const NoSale: React.FC<P> = ({f, dur}) => {
-	const kS = clamp01((f - dur * 0.65) / 9);
-	const strike = easeInOut(range(f, dur * 0.45, dur * 0.55));
+	const kS = clamp01((f - 310) / 9);
+	const strike = easeInOut(range(f, 285, 300));
 	return (
 		<Area>
 			<Pop f={f} at={0} from="scale">
@@ -222,20 +223,20 @@ export const NoSale: React.FC<P> = ({f, dur}) => {
 					{t: 'Ripple-Treasury', c: C.gold},
 				].map((b, i) => (
 					<React.Fragment key={b.t}>
-						{i > 0 ? <div style={{width: 6, height: 70 * clamp01((f - 20 - i * 14) / 10), background: C.gold, opacity: 0.6}} /> : null}
-						<Pop f={f} at={14 + i * 14} from="scale">
+						{i > 0 ? <div style={{width: 6, height: 70 * clamp01((f - 136 - i * 14) / 10), background: C.gold, opacity: 0.6}} /> : null}
+						<Pop f={f} at={i === 0 ? 120 : 140} from="scale">
 							<div style={{width: 560, textAlign: 'center', padding: '24px 0', borderRadius: 20, border: `3px solid ${b.c}`, background: b.c + '14', fontFamily: F.sans, fontWeight: 900, fontSize: 46, color: C.text}}>{b.t}</div>
 						</Pop>
 					</React.Fragment>
 				))}
 				<div style={{display: 'flex', gap: 30, marginTop: 70}}>
 					{['Institutionen', 'OTC-Geschäfte'].map((t, i) => (
-						<Pop key={t} f={f} at={42 + i * 8}>
+						<Pop key={t} f={f} at={215 + i * 10}>
 							<div style={{width: 380, textAlign: 'center', padding: '22px 0', borderRadius: 18, border: `3px solid ${C.green}`, background: C.green + '14', fontFamily: F.sans, fontWeight: 900, fontSize: 40, color: C.text}}>{t}</div>
 						</Pop>
 					))}
 				</div>
-				<div style={{position: 'relative', marginTop: 50, opacity: clamp01((f - dur * 0.4) / 10)}}>
+				<div style={{position: 'relative', marginTop: 50, opacity: clamp01((f - 265) / 10)}}>
 					<div style={{fontFamily: F.sans, fontWeight: 900, fontSize: 46, color: C.dim}}>Automatisch auf den Markt</div>
 					<div style={{position: 'absolute', left: -10, right: -10, top: '52%', height: 8, background: C.red, transform: `scaleX(${strike})`, transformOrigin: 'left', borderRadius: 4}} />
 				</div>
@@ -249,15 +250,15 @@ export const NoSale: React.FC<P> = ({f, dur}) => {
 
 /* 5 ---------------------------------------------------------------- fixed supply, all on-chain */
 export const Fixed: React.FC<P> = ({f, dur}) => {
-	const n = Math.round(100 * easeOut(range(f, 6, 40)));
-	const k2 = clamp01((f - dur * 0.5) / 10);
+	const n = Math.round(100 * easeOut(range(f, 135, 175)));
+	const k2 = clamp01((f - 196) / 10);
 	return (
 		<Area>
 			<Pop f={f} at={0}>
 				<div style={{textAlign: 'center', fontFamily: F.sans, fontWeight: 900, fontSize: 56, color: C.dim}}>Neue XRP entstehen</div>
 				<div style={{textAlign: 'center', fontFamily: F.display, fontSize: 200, color: C.green, lineHeight: 1, textShadow: `0 0 60px ${C.green}55`}}>NIE.</div>
 			</Pop>
-			<div style={{marginTop: 50, textAlign: 'center', opacity: clamp01((f - 10) / 10)}}>
+			<div style={{marginTop: 50, textAlign: 'center', opacity: clamp01((f - 125) / 10)}}>
 				<div style={{fontFamily: F.mono, fontWeight: 800, fontSize: 30, color: C.dim}}>MAXIMALE MENGE · FÜR IMMER</div>
 				<div style={{fontFamily: F.display, fontSize: 240, lineHeight: 1, color: C.text}}>{n} MRD</div>
 				<Small style={{fontSize: 28}}>und durch verbrannte Gebühren sinkt sie sogar leicht</Small>
@@ -265,7 +266,7 @@ export const Fixed: React.FC<P> = ({f, dur}) => {
 			<div style={{marginTop: 70, opacity: k2, transform: `translateY(${(1 - easeOut(k2)) * 30}px)`}}>
 				<div style={{fontFamily: F.sans, fontWeight: 900, fontSize: 46, color: C.text, textAlign: 'center', marginBottom: 24}}>Jede Freigabe <span style={{color: XC.cyan}}>öffentlich on-chain</span></div>
 				{['01.10.2026 · 1.000.000.000 XRP freigegeben', '01.11.2026 · 1.000.000.000 XRP freigegeben', '01.12.2026 · 1.000.000.000 XRP freigegeben'].map((t, i) => (
-					<div key={t} style={{fontFamily: F.mono, fontWeight: 700, fontSize: 28, color: C.dim, padding: '14px 22px', marginTop: 10, borderRadius: 12, background: 'rgba(255,255,255,0.05)', borderLeft: `6px solid ${XC.cyan}`, opacity: clamp01((f - dur * 0.55 - i * 8) / 8)}}>
+					<div key={t} style={{fontFamily: F.mono, fontWeight: 700, fontSize: 28, color: C.dim, padding: '14px 22px', marginTop: 10, borderRadius: 12, background: 'rgba(255,255,255,0.05)', borderLeft: `6px solid ${XC.cyan}`, opacity: clamp01((f - 206 - i * 8) / 8)}}>
 						{t} <span style={{color: C.green}}>✓</span>
 					</div>
 				))}
@@ -277,8 +278,8 @@ export const Fixed: React.FC<P> = ({f, dur}) => {
 /* 6 ---------------------------------------------------------------- outro */
 export const Outro: React.FC<P> = ({f}) => {
 	const k1 = clamp01(f / 10);
-	const k2 = clamp01((f - 60) / 12);
-	const k3 = clamp01((f - 110) / 16);
+	const k2 = clamp01((f - 140) / 12);
+	const k3 = clamp01((f - 215) / 16);
 	return (
 		<div style={{position: 'absolute', inset: 0}}>
 			<div style={{position: 'absolute', left: 0, right: 0, top: 260, display: 'flex', justifyContent: 'center', opacity: 0.35 * k1}}>
